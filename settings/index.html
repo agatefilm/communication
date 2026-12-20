@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inställningar för kursansvarig | A363TG</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../config.js"></script>
+<style>
+.fld{display:block;margin:0 0 14px}
+.fld>span{display:block;font-weight:bold;margin-bottom:4px}
+.fld input[type=text],.fld input[type=url],.fld textarea,.fld select{font:inherit;width:100%;padding:9px 12px;border:2px solid var(--kant);border-radius:10px;box-sizing:border-box;background:#fff}
+.fld textarea{font-family:Consolas,Menlo,monospace;font-size:.85rem;min-height:90px}
+.invalid{border-color:#b00020 !important;background:#fff3f3 !important}
+.hint{color:#555;font-size:.9rem;margin:.2em 0 12px}
+.stat{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.8rem;margin-left:8px;font-weight:normal}
+.stat.ok{background:#dff3e3;color:#1e5b2b}.stat.missing{background:#fde9c9;color:#6b4200}.stat.bad{background:#f8d7d7;color:#7a1010}
+.toc a{margin-right:12px}
+table.dates{width:100%;border-collapse:collapse;font-size:.92rem}
+table.dates th,table.dates td{border-bottom:1px solid var(--kant);padding:8px 6px;text-align:left;vertical-align:top}
+table.dates input{font:inherit;padding:6px 8px;border:2px solid var(--kant);border-radius:8px}
+.wd{font-size:.85rem;color:#444}.warn{color:#7a1010;font-weight:bold;font-size:.85rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.fld{flex:1 1 220px}
+.newterm{background:var(--bg);border:1px dashed var(--kant);border-radius:12px;padding:14px 16px;margin:14px 0}
+#embedpreview{margin-top:10px}
+#embedpreview iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--kant);border-radius:10px;background:#000}
+#preview{max-height:340px;overflow:auto;font-size:.78rem}
+ul.checks li{padding:3px 0}
+.btnrow2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sticky-dl{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--kant);padding:12px 18px;z-index:30;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-top"><div class="wrap topbar">
+  <a class="brand" href="../index.html">A363TG · Popular Science Communication</a>
+  <nav class="mainnav" aria-label="Tillbaka"><a class="aux" href="../index.html">Till kurssajten</a><a class="aux" href="../lecture/index.html">Föreläsningssidan</a><a class="aux" href="../dates/index.html">Datumsidan</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">För kursansvarig</div>
+  <h1>Inställningar</h1>
+  <p class="lead">Föreläsningen från HB Play, länkar till Canvas och datum för varje kursomgång, utan att du behöver redigera kod.</p>
+</div></div>
+<div class="pagewrap bare">
+<div class="panel">
+  <h2>Så fungerar det</h2>
+  <ol>
+    <li>Fälten är förifyllda med det som sajten använder nu (filen <code>config.js</code>).</li>
+    <li>Ändra det du vill. Röda fält är fel och måste rättas innan du kan ladda ner.</li>
+    <li>Klicka <strong>Ladda ner config.js</strong> längst ner. Ersätt filen <code>Webbsida/config.js</code> med den nya och publicera (pusha till GitHub).</li>
+  </ol>
+  <p class="hint">Sajten är statisk och har ingen server, därför kan sidan inte spara själv. Den sparar heller inget i webbläsaren: laddar du om sidan börjar du från den config.js som ligger publicerad.</p>
+  <p class="toc"><a href="#p_lecture">1 Föreläsning</a><a href="#p_canvas">2 Canvas-länkar</a><a href="#p_term">3 Kursomgång och datum</a><a href="#p_info">4 Tillfällen</a><a href="#p_videos">5 Filmer</a><a href="#p_tocanvas">6 Länkar från Canvas</a></p>
+  <div class="notebox info"><h3>Att göra innan publicering</h3><ul class="checks" id="tasks"></ul></div>
+</div>
+
+<form id="cfgform" onsubmit="return false">
+
+<div class="panel" id="p_lecture">
+  <h2>1. Föreläsningen (HB Play)</h2>
+  <p class="hint">I HB Play: öppna filmen, välj dela/bädda in och kopiera inbäddningskoden av typen <strong>iframe</strong> (den börjar med <code>&lt;iframe</code>). Klistra in hela koden nedan. Det går också att klistra in bara adressen som står i <code>src="..."</code>. Så länge fältet är tomt visar föreläsningssidan en platshållare.</p>
+  <label class="fld"><span>Inbäddningskod från HB Play (Kaltura) <em class="stat" id="st_embed"></em></span>
+    <textarea id="f_embed" data-path="lecture.recordingUrl" placeholder='&lt;iframe src="https://..." ...&gt;&lt;/iframe&gt;'></textarea></label>
+  <p class="hint" id="embedinfo"></p>
+  <div class="btnrow2"><button type="button" class="btn secondary" id="testembed">Förhandsgranska spelaren här</button><span class="hint">Laddar spelaren från HB Play på den här sidan, så att du ser att koden fungerar.</span></div>
+  <div id="embedpreview"></div>
+  <div class="row">
+    <label class="fld"><span>Vanlig länk till filmen i HB Play <em class="stat" data-statfor="lecture.watchUrl"></em></span><input type="text" data-path="lecture.watchUrl" data-url="1" placeholder="https://play.hb.se/..."><small class="hint">Reservlänk under spelaren: "Open the lecture on HB Play instead".</small></label>
+    <label class="fld"><span>Länk till bildspelet (PDF) <em class="stat" data-statfor="lecture.slidesUrl"></em></span><input type="text" data-path="lecture.slidesUrl" data-url="1" placeholder="https://..."><small class="hint">Knappen "Download the slides". Tom = knappen döljs.</small></label>
+  </div>
+  <div class="row">
+    <label class="fld"><span>Titel</span><input type="text" data-path="lecture.title"></label>
+    <label class="fld"><span>Längd (visas som etikett)</span><input type="text" data-path="lecture.duration" placeholder="about 13 minutes"></label>
+  </div>
+  <label class="fld"><input type="checkbox" id="f_autoload"> Visa spelaren direkt när sidan öppnas.
+    <small class="hint" style="display:block">Ej ikryssad (rekommenderas): spelaren laddas först när studenten klickar på "Load lecture video". Då kontaktar webbläsaren HB Play först efter ett aktivt val, vilket stämmer med sajtens integritetslöfte.</small></label>
+</div>
+
+<div class="panel" id="p_canvas">
+  <h2>2. Länkar från sajten till Canvas</h2>
+  <p class="hint">Klistra in adresserna från Canvas i studentvy (inte adresser som slutar på /edit). Adresserna byts per kursomgång. En tom länk leder till kursrummet, och är även kursrummet tomt visas knappen grå med texten att länken finns i Canvas.</p>
+  <p id="canvascount" role="status"></p>
+  <div id="canvasfields"></div>
+  <label class="fld"><span>Schema i KronoX <em class="stat" data-statfor="kronox"></em></span><input type="text" data-path="kronox" data-url="1"></label>
+</div>
+
+<div class="panel" id="p_term">
+  <h2>3. Kursomgång och datum</h2>
+  <p class="hint">Varje kursomgång (till exempel HT2026, HT2027) har egna datum. Sajten visar alltid den <strong>aktiva</strong> kursomgången. Du kan förbereda nästa års datum i förväg och byta aktiv omgång när det är dags.</p>
+  <div class="row">
+    <label class="fld"><span>Aktiv kursomgång (det studenterna ser)</span><select id="f_active"></select></label>
+    <label class="fld"><span>Visa och ändra datum för</span><select id="f_editterm"></select></label>
+  </div>
+  <div class="newterm">
+    <strong>Skapa en ny kursomgång</strong>
+    <p class="hint">Kopierar alla steg från omgången du visar nu. Datumen kan flyttas 52 veckor framåt, så att de hamnar på samma veckodag. Kontrollera dem sedan mot Canvas och KronoX.</p>
+    <div class="row">
+      <label class="fld"><span>Kod</span><input type="text" id="nt_key" placeholder="HT2027"></label>
+      <label class="fld"><span>Namn (visas i rubriker)</span><input type="text" id="nt_label" placeholder="Autumn 2027"></label>
+    </div>
+    <label class="fld"><input type="checkbox" id="nt_shift" checked> Flytta datumen 52 veckor framåt (samma veckodag)</label>
+    <label class="fld"><input type="checkbox" id="nt_active"> Gör den nya omgången aktiv direkt</label>
+    <button type="button" class="btn" id="nt_create">Skapa kursomgång</button> <span id="nt_msg" class="hint" role="status"></span>
+  </div>
+  <label class="fld"><span>Namn på omgången du visar</span><input type="text" id="f_termlabel"></label>
+  <table class="dates"><thead><tr><th scope="col">Steg</th><th scope="col">Datum</th><th scope="col">Tid (valfri)</th><th scope="col">Rekommenderas före (valfri)</th><th scope="col">Kontroll</th></tr></thead><tbody id="datebody"></tbody></table>
+  <div class="notebox info" style="margin-top:14px"><h3>Kontroll av ordning och arbetsdagar</h3><ul class="checks" id="datecheck"></ul></div>
+  <label class="fld"><span>Helgdagar som ska ge varning (ett datum per rad, ÅÅÅÅ-MM-DD)</span><textarea id="f_holidays"></textarea><small class="hint" style="display:block">Gäller alla omgångar. När du skapar en ny omgång läggs jul, annandag jul, nyårsafton, nyårsdagen och trettondedagen för det året till automatiskt.</small></label>
+</div>
+
+<div class="panel" id="p_info">
+  <h2>4. Tillfällen</h2>
+  <p class="hint">Text som visas för studenterna, på engelska. Tomma fält visas som "will be published".</p>
+  <h3>Handledning (supervision)</h3><div class="row" id="info_sup"></div>
+  <h3>Muntlig presentation av utkastet</h3><p class="hint">Datumet hämtas från tabellen ovan (steget "Oral presentation").</p><div class="row" id="info_oral"></div>
+  <h3>EXIT-utställningen</h3><div class="row" id="info_exit"></div>
+</div>
+
+<div class="panel" id="p_videos">
+  <h2>5. Filmer (YouTube)</h2>
+  <p class="hint">Id är koden efter <code>watch?v=</code> i YouTube-adressen. Talare och längd visas under filmen; lämna tomt om du inte har kontrollerat uppgiften.</p>
+  <div id="videofields"></div>
+</div>
+
+<div class="panel" id="p_tocanvas">
+  <h2>6. Länkar från Canvas till sajten</h2>
+  <p class="hint">Lägg dessa i Canvas (som extern URL i en modul eller som länkar på en sida), med texten "Guide on the course website".</p>
+  <label class="fld"><span>Sajtens publicerade adress</span><input type="text" data-path="siteUrl" data-url="1" placeholder="https://användare.github.io/a363tg/"><small class="hint" style="display:block">Används för länkarna nedan. Tomt = adressen som den här sidan är öppnad från.</small></label>
+  <table class="data"><thead><tr><th scope="col">Plats i Canvas</th><th scope="col">Länk till sajten</th><th scope="col"><span class="visually-hidden">Kopiera</span></th></tr></thead><tbody id="tocanvas"></tbody></table>
+</div>
+
+<div class="panel">
+  <h2>Senast uppdaterad</h2>
+  <label class="fld"><span>Datum i sidfoten</span><input type="text" data-path="kurs.updated"></label>
+  <details><summary>Förhandsvisning av config.js</summary><pre id="preview"></pre></details>
+</div>
+</form>
+</div>
+<div class="sticky-dl"><button type="button" class="btn" id="download">Ladda ner config.js</button><button type="button" class="btn secondary" id="copyall">Kopiera config.js</button><span id="status" role="status" aria-live="polite"></span></div>
+</main>
+<footer class="site-foot"><a href="../index.html">Tillbaka till kurssajten</a></footer>
+<script>
+(function(){
+  "use strict";
+  var cfg = JSON.parse(JSON.stringify(window.COURSE || {}));
+  cfg.terms = cfg.terms || {};
+  cfg.flags = cfg.flags || {};
+  cfg.kurs = cfg.kurs || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var WD = ["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
+  var STEP_ORDER = [["preReflection","supervision"],["supervision","draftPost"],["draftPost","oral"],["oral","finalDue"],["finalDue","commentsDue"],["commentsDue","peerReviewDoc"]];
+
+  function get(p){ return p.split(".").reduce(function(o,k){ return o && o[k] !== undefined ? o[k] : ""; }, cfg); }
+  function set(p,v){ var a=p.split("."), o=cfg; for (var i=0;i<a.length-1;i++){ if (typeof o[a[i]] !== "object" || o[a[i]] === null) o[a[i]] = {}; o=o[a[i]]; } o[a[a.length-1]] = v; }
+  function embedSrc(v){ v=(v||"").trim(); var m=/<iframe[^>]*\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(v); if (m) v=m[1]||m[2]||""; return v.replace(/&amp;/g,"&"); }
+  function isHttps(v){ return /^https:\/\/\S+$/i.test(v); }
+  function status(m){ $("status").textContent = m; }
+  function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+  /* ---------- simple text and link fields (data-path) ---------- */
+  function checkField(inp){
+    var v = inp.value.trim(), ok = true;
+    if (inp.hasAttribute("data-url")) ok = v === "" || isHttps(v);
+    inp.classList.toggle("invalid", !ok);
+    inp.setAttribute("aria-invalid", ok ? "false" : "true");
+    var st = document.querySelector('[data-statfor="'+inp.getAttribute("data-path")+'"]');
+    if (st){ st.textContent = !v ? "saknas" : ok ? "ok" : "måste börja med https://"; st.className = "stat " + (!v ? "missing" : ok ? "ok" : "bad"); }
+    return ok;
+  }
+  function bind(inp){
+    inp.value = get(inp.getAttribute("data-path"));
+    inp.addEventListener("input", function(){ checkField(inp); refresh(); });
+    checkField(inp);
+  }
+  function makeField(parent, path, label, opts){
+    opts = opts || {};
+    var l=document.createElement("label"); l.className="fld";
+    var s=document.createElement("span"); s.textContent=label; l.appendChild(s);
+    if (opts.url){ var st=document.createElement("em"); st.className="stat"; st.setAttribute("data-statfor", path); s.appendChild(st); }
+    var i=document.createElement("input"); i.type="text"; i.setAttribute("data-path", path); if (opts.url) i.setAttribute("data-url","1");
+    if (opts.placeholder) i.placeholder = opts.placeholder;
+    l.appendChild(i);
+    if (opts.help){ var h=document.createElement("small"); h.className="hint"; h.style.display="block"; h.textContent=opts.help; l.appendChild(h); }
+    parent.appendChild(l);
+    return i;
+  }
+
+  /* ---------- 1. lecture ---------- */
+  var embed = $("f_embed");
+  embed.value = get("lecture.recordingUrl");
+  function checkEmbed(){
+    var raw = embed.value.trim(), src = embedSrc(raw), st = $("st_embed"), info = $("embedinfo");
+    var ok = raw === "" || isHttps(src);
+    embed.classList.toggle("invalid", !ok);
+    if (!raw){ st.textContent="saknas: platshållare visas"; st.className="stat missing"; info.textContent=""; }
+    else if (ok){ st.textContent="ok"; st.className="stat ok"; info.textContent="Adressen som bäddas in: " + src; }
+    else if (/<script/i.test(raw)){ st.textContent="fel typ av kod"; st.className="stat bad"; info.textContent="Det här är en inbäddning med <script>. Välj inbäddningskoden av typen iframe i HB Play i stället."; }
+    else { st.textContent="hittar ingen https-adress"; st.className="stat bad"; info.textContent="Koden ska innehålla <iframe src=\"https://...\"> eller vara en adress som börjar med https://."; }
+    return ok;
+  }
+  embed.addEventListener("input", function(){ checkEmbed(); $("embedpreview").innerHTML=""; refresh(); });
+  checkEmbed();
+  $("testembed").addEventListener("click", function(){
+    var src = embedSrc(embed.value), box=$("embedpreview"); box.innerHTML="";
+    if (!isHttps(src)){ box.textContent = "Ingen giltig inbäddningskod att förhandsgranska."; return; }
+    var f=document.createElement("iframe"); f.src=src; f.title="Förhandsgranskning av föreläsningen"; f.setAttribute("allowfullscreen",""); f.setAttribute("allow","autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"); box.appendChild(f);
+  });
+  $("f_autoload").checked = cfg.flags.lectureClickToLoad === false;
+  $("f_autoload").addEventListener("change", refresh);
+
+  /* ---------- 2. Canvas links ---------- */
+  var labels = cfg.canvasLabels || {};
+  Object.keys(cfg.canvas || {}).forEach(function(k){
+    var l = labels[k] || {};
+    makeField($("canvasfields"), "canvas."+k, l.label || k, { url:true, help: l.used ? "Används på: " + l.used : "" });
+  });
+  function canvasCount(){
+    var ks = Object.keys(cfg.canvas || {}), n = ks.filter(function(k){ return isHttps(String(cfg.canvas[k]||"")); }).length;
+    $("canvascount").textContent = n + " av " + ks.length + " Canvas-länkar ifyllda.";
+  }
+
+  /* ---------- 3. terms and dates ---------- */
+  var editTerm = cfg.activeTerm || Object.keys(cfg.terms)[0];
+  function fillTermSelects(){
+    ["f_active","f_editterm"].forEach(function(id){
+      var sel=$(id), cur = id==="f_active" ? cfg.activeTerm : editTerm; sel.innerHTML="";
+      Object.keys(cfg.terms).sort().forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=k + (cfg.terms[k].label ? " (" + cfg.terms[k].label + ")" : ""); if (k===cur) o.selected=true; sel.appendChild(o); });
+    });
+  }
+  $("f_active").addEventListener("change", function(){ cfg.activeTerm = this.value; refresh(); });
+  $("f_editterm").addEventListener("change", function(){ editTerm = this.value; renderDates(); refresh(); });
+  $("f_termlabel").addEventListener("input", function(){ cfg.terms[editTerm].label = this.value; fillTermSelects(); refresh(); });
+
+  function dayOf(d){ return new Date(d + "T12:00:00Z"); }
+  function weekdayInfo(d){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return { txt:"", warn:"" };
+    var w = dayOf(d).getUTCDay(), hol = (cfg.holidays||[]).indexOf(d) !== -1;
+    return { txt: WD[w], warn: hol ? "helgdag" : (w===0 || w===6) ? "helg" : "" };
+  }
+  function renderDates(){
+    var steps = (cfg.terms[editTerm] || {}).steps || {}, tb = $("datebody"); tb.innerHTML = "";
+    $("f_termlabel").value = (cfg.terms[editTerm] || {}).label || "";
+    Object.keys(steps).forEach(function(k){
+      var st = steps[k], when = st.when || "", d = when.slice(0,10), t = when.indexOf("T") > -1 ? when.slice(11,16) : "";
+      var tr = document.createElement("tr");
+      var th = document.createElement("th"); th.scope="row"; th.textContent = st.label || k; tr.appendChild(th);
+      var di = document.createElement("input"); di.type="date"; di.value=d; di.setAttribute("aria-label", (st.label||k) + ": datum");
+      var ti = document.createElement("input"); ti.type="time"; ti.value=t; ti.setAttribute("aria-label", (st.label||k) + ": tid");
+      var ri = document.createElement("input"); ri.type="date"; ri.value=st.recommendedBefore || ""; ri.setAttribute("aria-label", (st.label||k) + ": rekommenderas före");
+      var chk = document.createElement("td");
+      function upd(){
+        st.when = di.value ? di.value + (ti.value ? "T" + ti.value : "") : "";
+        if (ri.value) st.recommendedBefore = ri.value; else delete st.recommendedBefore;
+        var a = weekdayInfo(di.value), b = weekdayInfo(ri.value);
+        chk.innerHTML = "";
+        if (!di.value){ chk.innerHTML = '<span class="wd">inget datum: visas som "to be announced"</span>'; }
+        else {
+          var s1=document.createElement("span"); s1.className="wd"; s1.textContent = a.txt; chk.appendChild(s1);
+          if (a.warn){ var w1=document.createElement("div"); w1.className="warn"; w1.textContent = "Infaller på en " + a.warn + ". Studenterna får en vänlig varning."; chk.appendChild(w1); }
+        }
+        if (ri.value && b.warn){ var w2=document.createElement("div"); w2.className="warn"; w2.textContent = "Rekommenderat datum är en " + b.warn + "."; chk.appendChild(w2); }
+        if (ri.value && di.value && ri.value > di.value){ var w3=document.createElement("div"); w3.className="warn"; w3.textContent = "Rekommenderat datum ligger efter deadline."; chk.appendChild(w3); }
+      }
+      [di,ti,ri].forEach(function(x){ x.addEventListener("input", function(){ upd(); refresh(); }); x.addEventListener("change", function(){ upd(); refresh(); }); });
+      upd();
+      [di,ti,ri].forEach(function(x){ var td=document.createElement("td"); td.appendChild(x); tr.appendChild(td); });
+      tr.appendChild(chk); tb.appendChild(tr);
+    });
+  }
+  function dateChecks(){
+    var steps = (cfg.terms[editTerm] || {}).steps || {}, ul = $("datecheck"), out = [];
+    STEP_ORDER.forEach(function(p){
+      var a = steps[p[0]], b = steps[p[1]];
+      if (a && b && a.when && b.when && a.when.slice(0,10) > b.when.slice(0,10)) out.push(["bad", '"' + a.label + '" ligger efter "' + b.label + '".']);
+    });
+    if (steps.oral && steps.finalDue && steps.oral.when && steps.finalDue.when){
+      var n=0;
+      for (var d=dayOf(steps.oral.when.slice(0,10)); d < dayOf(steps.finalDue.when.slice(0,10)); d=new Date(d.getTime()+864e5)){
+        var iso=d.toISOString().slice(0,10), w=d.getUTCDay();
+        if (iso > steps.oral.when.slice(0,10) && w!==0 && w!==6 && (cfg.holidays||[]).indexOf(iso)===-1) n++;
+      }
+      out.push([n < 3 ? "bad" : "ok", n + " arbetsdagar mellan muntlig presentation och slutinlämning" + (n < 3 ? " (färre än 3: kort tid att använda feedbacken)." : ".")]);
+    }
+    var empty = Object.keys(steps).filter(function(k){ return !steps[k].when; });
+    if (empty.length) out.push(["missing", "Utan datum: " + empty.map(function(k){ return steps[k].label || k; }).join(", ") + "."]);
+    if (!out.some(function(x){ return x[0]==="bad"; })) out.unshift(["ok", "Stegen ligger i rätt ordning."]);
+    ul.innerHTML = "";
+    out.forEach(function(x){ var li=document.createElement("li"); var s=document.createElement("span"); s.className="stat "+x[0]; s.textContent = x[0]==="ok"?"ok":x[0]==="bad"?"kontrollera":"info"; li.appendChild(s); li.appendChild(document.createTextNode(" " + x[1])); ul.appendChild(li); });
+  }
+  var hol = $("f_holidays");
+  function showHolidays(){ hol.value = (cfg.holidays || []).slice().sort().join("\n"); }
+  hol.addEventListener("input", function(){
+    var lines = hol.value.split(/\s+/).filter(Boolean), bad = lines.filter(function(x){ return !/^\d{4}-\d{2}-\d{2}$/.test(x); });
+    hol.classList.toggle("invalid", bad.length > 0);
+    cfg.holidays = lines.filter(function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(x); });
+    renderDates(); refresh();
+  });
+
+  /* new term */
+  (function suggest(){
+    var m = /^([A-Za-z]+)(\d{4})$/.exec(editTerm || "");
+    if (m){ var y = +m[2] + 1; $("nt_key").value = m[1] + y; $("nt_label").value = (/^HT/i.test(m[1]) ? "Autumn " : /^VT/i.test(m[1]) ? "Spring " : "") + y; }
+  })();
+  function addDays(d, n){ var x = dayOf(d); x = new Date(x.getTime() + n*864e5); return x.toISOString().slice(0,10); }
+  $("nt_create").addEventListener("click", function(){
+    var key = $("nt_key").value.trim(), msg = $("nt_msg");
+    if (!/^[A-Za-z0-9_-]+$/.test(key)){ msg.textContent = "Ange en kod, till exempel HT2027."; return; }
+    if (cfg.terms[key]){ msg.textContent = key + " finns redan. Välj den i listan ovan."; return; }
+    var src = cfg.terms[editTerm] || { steps:{} }, copy = JSON.parse(JSON.stringify(src));
+    copy.label = $("nt_label").value.trim() || key;
+    var shift = $("nt_shift").checked, dates = [];
+    Object.keys(copy.steps || {}).forEach(function(k){
+      var s = copy.steps[k];
+      if (shift && s.when){ s.when = addDays(s.when.slice(0,10), 364) + s.when.slice(10); }
+      if (shift && s.recommendedBefore){ s.recommendedBefore = addDays(s.recommendedBefore, 364); }
+      if (s.when) dates.push(s.when.slice(0,10));
+    });
+    /* fixed-date Swedish holidays (Christmas, New Year, Epiphany) that fall within the new round's dates, with a month's margin */
+    var hs = cfg.holidays || [];
+    if (dates.length){
+      dates.sort(); var lo = addDays(dates[0], -31), hi = addDays(dates[dates.length-1], 31);
+      for (var y = +lo.slice(0,4); y <= +hi.slice(0,4); y++){
+        [y+"-01-01", y+"-01-06", y+"-12-24", y+"-12-25", y+"-12-26", y+"-12-31"].forEach(function(h){ if (h >= lo && h <= hi && hs.indexOf(h) === -1) hs.push(h); });
+      }
+    }
+    cfg.holidays = hs.sort();
+    cfg.terms[key] = copy;
+    if ($("nt_active").checked) cfg.activeTerm = key;
+    editTerm = key;
+    fillTermSelects(); showHolidays(); renderDates(); refresh();
+    msg.textContent = key + " skapad" + (shift ? " med datumen flyttade 52 veckor." : ".") + " Kontrollera datumen mot Canvas och KronoX." + (cfg.activeTerm === key ? " Den är nu aktiv." : " Den är inte aktiv än.");
+    location.hash = "p_term";
+  });
+
+  /* ---------- 4. occasions ---------- */
+  [["supervision.time","Tid","10:00-12:00"],["supervision.place","Plats eller länk",""],["supervision.mode","Form","on campus / Zoom"]].forEach(function(x){ makeField($("info_sup"), x[0], x[1], {placeholder:x[2]}); });
+  [["oralPresentation.time","Tid",""],["oralPresentation.mode","Form","on campus / Zoom"],["oralPresentation.minutes","Minuter per student","5"]].forEach(function(x){ makeField($("info_oral"), x[0], x[1], {placeholder:x[2]}); });
+  [["exit.date","Datum (text)",""],["exit.place","Plats",""],["exit.printingInfo","Utskrift: vem, var, hur",""]].forEach(function(x){ makeField($("info_exit"), x[0], x[1], {placeholder:x[2]}); });
+
+  /* ---------- 5. videos ---------- */
+  Object.keys(cfg.videos || {}).forEach(function(k){
+    var v = cfg.videos[k], h=document.createElement("h3"); h.textContent = v.title || k; $("videofields").appendChild(h);
+    var row=document.createElement("div"); row.className="row"; $("videofields").appendChild(row);
+    makeField(row, "videos."+k+".id", "YouTube-id");
+    makeField(row, "videos."+k+".speaker", "Talare");
+    makeField(row, "videos."+k+".duration", "Längd", {placeholder:"about 5 min"});
+  });
+
+  /* ---------- 6. links from Canvas to the site ---------- */
+  var PAGES = [["Start / Information","index.html"],["Start here (15 min)","start/index.html"],["Lecture","lecture/index.html"],["Step 1: Start","block-a/index.html"],["The foundation","foundation/index.html"],["The five films","foundation/videos/index.html"],["Step 2: Choose your track","block-b/index.html"],["Pre-supervision reflection","foundation/reflection/index.html"],["Poster track","poster/index.html"],["Video track","video/index.html"],["Step 3: Evaluation","submit/index.html"],["Oral presentation","submit/oral/index.html"],["Peer review","submit/peer-review/index.html"],["Dates and deadlines","dates/index.html"],["Help","help/index.html"]];
+  function siteBase(){
+    var b = String(cfg.siteUrl || "").trim();
+    if (isHttps(b)) return b.replace(/index\.html$/,"").replace(/\/?$/,"/");
+    return location.href.replace(/settings\/(index\.html)?([?#].*)?$/, "");
+  }
+  function renderToCanvas(){
+    var tb = $("tocanvas"), base = siteBase(); tb.innerHTML = "";
+    PAGES.forEach(function(r){
+      var url = base + r[1], tr=document.createElement("tr");
+      var a=document.createElement("td"); a.textContent=r[0];
+      var u=document.createElement("td"); var c=document.createElement("code"); c.textContent=url; u.appendChild(c);
+      var bt=document.createElement("td"); var b=document.createElement("button"); b.type="button"; b.className="btn secondary small"; b.textContent="Kopiera";
+      b.addEventListener("click", function(){ copy(url, "Kopierade länken till " + r[0] + "."); });
+      bt.appendChild(b); tr.appendChild(a); tr.appendChild(u); tr.appendChild(bt); tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- output ---------- */
+  function collect(){
+    document.querySelectorAll("[data-path]").forEach(function(inp){
+      if (inp === embed) return;
+      set(inp.getAttribute("data-path"), inp.value.trim());
+    });
+    set("lecture.recordingUrl", embedSrc(embed.value));
+    cfg.flags.lectureClickToLoad = !$("f_autoload").checked;
+    var act = cfg.terms[cfg.activeTerm] || {};
+    cfg.term = cfg.activeTerm; cfg.kurs.ar = cfg.activeTerm; cfg.kurs.uppdaterad = cfg.kurs.updated;
+    if (act.steps && act.steps.oral){ cfg.oralPresentation = cfg.oralPresentation || {}; cfg.oralPresentation.date = (act.steps.oral.when || "").slice(0,10); }
+    return cfg;
+  }
+  function text(){ return "/* A363TG course website configuration, written by settings/index.html on " + today() + ".\n   All dates, links, names and videos live here so the site can be reused next year.\n   Privacy: no student data and no sharing links (OneDrive links stay in Canvas). */\nwindow.COURSE = " + JSON.stringify(collect(), null, 2) + ";\n"; }
+  function tasks(){
+    var c = collect(), out = [];
+    if (!isHttps(c.lecture.recordingUrl || "")) out.push("Föreläsningen är inte inbäddad (platshållaren visas).");
+    var empty = Object.keys(c.canvas||{}).filter(function(k){ return !c.canvas[k]; });
+    if (empty.length) out.push(empty.length + " Canvas-länk(ar) är tomma.");
+    var act = (c.terms[c.activeTerm]||{}).steps || {};
+    var nod = Object.keys(act).filter(function(k){ return !act[k].when; });
+    if (nod.length) out.push("Aktiv omgång " + c.activeTerm + ": " + nod.length + " steg utan datum.");
+    var past = Object.keys(act).filter(function(k){ return act[k].when && act[k].when.slice(0,10) < today(); });
+    if (past.length === Object.keys(act).length && past.length) out.push("Alla datum i den aktiva omgången har passerat. Dags att byta aktiv kursomgång?");
+    var ul=$("tasks"); ul.innerHTML="";
+    if (!out.length) out.push("Inget kvar att fylla i.");
+    out.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ul.appendChild(li); });
+  }
+  function refresh(){ collect(); canvasCount(); dateChecks(); renderToCanvas(); tasks(); $("preview").textContent = text(); }
+  function allValid(){
+    var ok = checkEmbed();
+    document.querySelectorAll("[data-path]").forEach(function(i){ if (i !== embed && !checkField(i)) ok = false; });
+    if (hol.classList.contains("invalid")) ok = false;
+    return ok;
+  }
+  function copy(t, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ status(done); }, function(){ status("Kunde inte kopiera. Markera texten och kopiera själv."); });
+    else status("Kunde inte kopiera. Markera texten och kopiera själv.");
+  }
+  $("download").addEventListener("click", function(){
+    if (!allValid()){ status("Rätta de röda fälten först."); return; }
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text()], {type:"text/javascript"})); a.download="config.js"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+    status("config.js nedladdad. Ersätt Webbsida/config.js med den och publicera.");
+  });
+  $("copyall").addEventListener("click", function(){ if (!allValid()){ status("Rätta de röda fälten först."); return; } copy(text(), "config.js kopierad."); });
+
+  document.querySelectorAll("[data-path]").forEach(function(inp){ if (inp !== embed) bind(inp); });
+  fillTermSelects(); showHolidays(); renderDates(); refresh();
+})();
+</script>
+</body>
+</html>
