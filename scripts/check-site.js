@@ -11,7 +11,7 @@ function walk(d) { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e =
 const files = walk(root);
 /* redirect pages for old addresses (built by build-nav.js) are skipped by the page checks */
 const isStub = f => /http-equiv="refresh"/.test(fs.readFileSync(f, "utf8"));
-const html = files.filter(f => f.endsWith(".html") && !isStub(f));
+const html = files.filter(f => f.endsWith(".html") && !isStub(f) && !f.endsWith("404.html"));
 const rel = f => path.relative(root, f).replace(/\\/g, "/");
 let problems = 0, notes = 0;
 const bad = (m) => { problems++; console.log("PROBLEM  " + m); };
@@ -50,9 +50,9 @@ html.forEach(f => { const s = fs.readFileSync(f, "utf8"); if (/data-pending/.tes
 html.forEach(f => { if (rel(f).startsWith("settings/")) return; const s = fs.readFileSync(f, "utf8"); if (!/class="mainnav"/.test(s)) bad("no main menu (run node scripts/build-nav.js): " + rel(f)); if (/localStorage|sessionStorage|document\.cookie/.test(s)) bad("browser storage in " + rel(f)); });
 files.filter(f => f.endsWith(".js") && !rel(f).startsWith("scripts/")).forEach(f => { const s = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); if (/localStorage|sessionStorage|document\.cookie/.test(s)) bad("browser storage in " + rel(f)); });
 html.forEach(f => { const s = fs.readFileSync(f, "utf8").replace(/<script[\s\S]*?<\/script>|<[^>]+>/g, " "); const m = s.match(/\b(S0[0-5]|F(0\d|1[0-2])|FV[0-5]|P(0\d|1[01])|PV1|V(0\d|1[01])|VV1|R0[0-7]|H00|Q0[0-3]|T0[1-9])\b/); if (m && !rel(f).startsWith("settings/")) note("internal page id '" + m[0] + "' visible in " + rel(f)); });
-const L = C.lecture || {};
-if (!L.recordingUrl) note("lecture.recordingUrl is empty (lecture film not linked yet)");
-if (!L.watchUrl) note("lecture.watchUrl is empty");
-if (!L.slidesUrl) note("lecture.slidesUrl is empty");
+const nf = Object.keys(C.lectures || {}).filter(k => !C.lectures[k].recordingUrl);
+if (nf.length) note("course films without an HB Play code in config.js: " + nf.join(", "));
+Object.keys(C.lectures || {}).forEach(k => { if (!html.some(f => fs.readFileSync(f, "utf8").includes('data-film="' + k + '"'))) bad("no page shows " + k); });
+["files/A363TG_Workbook.docx", "files/A1_poster_starter.pptx", "files/example-poster-final.pdf", "files/hook-strong.mp4", "data/search.js"].forEach(f => { if (!fs.existsSync(path.join(root, f))) bad("missing file: " + f); });
 console.log("\n" + html.length + " pages checked: " + problems + " problem(s), " + notes + " note(s).");
 process.exit(problems ? 1 : 0);

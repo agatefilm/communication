@@ -1,111 +1,289 @@
 {
-  "course": "A363TG Popular Science Communication for Engineers",
-  "about": "Single source for the site structure: three steps, their modules and the pages in each module, in order. After editing, run: node scripts/build-nav.js",
-  "steps": [
-    { "num": 1, "title": "Start", "sub": "Get ready, learn the basics and watch the films", "page": "block-a/index.html" },
-    { "num": 2, "title": "Choose your track", "sub": "Decide poster or video, justify the choice, then build it", "page": "block-b/index.html" },
-    { "num": 3, "title": "Evaluation", "sub": "Draft, feedback, final submission and peer review", "page": "submit/index.html" }
-  ],
-  "modules": [
-    { "key": "get-started", "step": 1, "title": "Get started", "hub": "start/index.html", "time": "about 45 min",
-      "summary": "How the course works, the dates, what Pass means, and the course lecture.",
-      "pages": [
-        { "path": "about/index.html", "label": "About the course", "desc": "What you produce, how the course runs, where everything lives" },
-        { "path": "dates/index.html", "label": "Dates and deadlines", "desc": "Every dated step, with weekday warnings" },
-        { "path": "outcomes/index.html", "label": "Learning outcomes and Pass", "desc": "The seven outcomes and where each one is assessed" },
-        { "path": "lecture/index.html", "label": "Lecture: From expert to audience", "desc": "The course lecture, about 13 minutes, with the full text" }
-      ] },
-    { "key": "foundation", "step": 1, "title": "The foundation", "hub": "foundation/index.html", "time": "about 4-5 h",
-      "summary": "Audience, message, plain language, visuals, data, the AI rules and ethics. Both tracks build on this.",
-      "pages": [
-        { "path": "foundation/audience/index.html", "label": "Know your audience", "desc": "Why \"the general public\" is not an audience" },
-        { "path": "foundation/audience-canvas/index.html", "label": "Audience Canvas", "desc": "Make your audience concrete in nine fields" },
-        { "path": "foundation/explain/index.html", "label": "Explaining complex things", "desc": "Start where the audience is, one idea at a time" },
-        { "path": "foundation/message/index.html", "label": "Core message and structure", "desc": "One message, carried by And-But-Therefore" },
-        { "path": "foundation/language/index.html", "label": "Plain language", "desc": "Short sentences, everyday words, no unexplained jargon" },
-        { "path": "foundation/visuals/index.html", "label": "Visualising information", "desc": "A visual that does real work, not decoration" },
-        { "path": "foundation/data/index.html", "label": "Data and numbers", "desc": "Charts that answer one question, honestly" },
-        { "path": "foundation/ai/index.html", "label": "AI in this course", "desc": "Allowed, but AI may not do the whole job" },
-        { "path": "foundation/ethics/index.html", "label": "Accuracy, ethics and sources", "desc": "Licences, credits, confidentiality, images of people" }
-      ] },
-    { "key": "films", "step": 1, "title": "The five films", "hub": "foundation/videos/index.html", "time": "about 2 h (or more if you watch all of the longest film)",
-      "summary": "Five films to watch actively, each with a short exercise for your own project.",
-      "pages": [
-        { "path": "foundation/videos/talk-nerdy/index.html", "label": "Talk Nerdy to Me", "desc": "Melissa Marshall, about 5 min: start here" },
-        { "path": "foundation/videos/explain-complicated/index.html", "label": "How to explain something complicated", "desc": "Where to start, and how many ideas at a time" },
-        { "path": "foundation/videos/best-stats/index.html", "label": "The Best Stats You've Ever Seen", "desc": "Hans Rosling, about 20 min: data as a story" },
-        { "path": "foundation/videos/better-conversations/index.html", "label": "The science behind dramatically better conversations", "desc": "Charles Duhigg: what makes people feel addressed" },
-        { "path": "foundation/videos/art-of-communicating/index.html", "label": "The Art of Communicating Science", "desc": "Alan Alda and Brian Greene, about 48 min: the longest" }
-      ] },
-    { "key": "choose", "step": 2, "title": "Choose and justify", "hub": "foundation/choose-track/index.html", "time": "about 4-5 h",
-      "summary": "Decide between poster and video, explain why in the pre-supervision reflection, and discuss it at the supervision session.",
-      "pages": [
-        { "path": "foundation/reflection/index.html", "label": "Pre-supervision reflection", "desc": "250-300 words, due before the supervision session" },
-        { "path": "foundation/supervision/index.html", "label": "Supervision session", "desc": "Mandatory; a conversation to help you, not graded" }
-      ],
-      "next": ["poster/index.html", "video/index.html"] },
-    { "key": "poster", "step": 2, "title": "Poster track", "hub": "poster/index.html", "time": "about 25-30 h including the reflection", "track": true,
-      "summary": "One single-page poster for a defined audience: A1 or A0 portrait, PDF at minimum 150 dpi.",
-      "pages": [
-        { "path": "poster/assignment/index.html", "label": "The poster assignment", "desc": "What you hand in, and the Pass/Fail criteria" },
-        { "path": "poster/principles/index.html", "label": "What makes a good poster", "desc": "Five principles, and what leads to Fail" },
-        { "path": "poster/examples/index.html", "label": "Poster examples", "desc": "Read examples with five questions" },
-        { "path": "poster/anatomy/index.html", "label": "Anatomy and layouts", "desc": "The parts of a poster and three layouts" },
-        { "path": "poster/videos/better-poster/index.html", "label": "Film: a better research poster", "desc": "Mike Morrison; adapt the idea to your audience" },
-        { "path": "poster/workflow/index.html", "label": "From idea to PDF", "desc": "Ten steps, each with an output" },
-        { "path": "poster/hierarchy/index.html", "label": "Hierarchy and the squint test", "desc": "What the eye sees first, second, third" },
-        { "path": "poster/type-colour/index.html", "label": "Typography, colour and contrast", "desc": "Readable at a distance, safe for colour blindness" },
-        { "path": "poster/figures/index.html", "label": "Figures and diagrams", "desc": "Simplify, credit, vector or raster" },
-        { "path": "poster/tools/index.html", "label": "Tools for posters", "desc": "Canva, PowerPoint, Adobe Express, Inkscape" },
-        { "path": "poster/export/index.html", "label": "Export: A1/A0, PDF, 150 dpi", "desc": "Export and check the file before you submit" },
-        { "path": "poster/exit/index.html", "label": "EXIT exhibition", "desc": "Your poster on public display" }
-      ] },
-    { "key": "video", "step": 2, "title": "Video track", "hub": "video/index.html", "time": "about 25-30 h including the reflection", "track": true,
-      "summary": "One 3-5 minute video for a defined audience: MP4 or MOV, max 500 MB, or a streaming link.",
-      "pages": [
-        { "path": "video/assignment/index.html", "label": "The video assignment", "desc": "What you hand in, and the Pass/Fail criteria" },
-        { "path": "video/principles/index.html", "label": "What makes a good science video", "desc": "One message, a hook, show while you tell" },
-        { "path": "video/examples/index.html", "label": "Video examples", "desc": "Read any video with five questions" },
-        { "path": "video/formats/index.html", "label": "Formats", "desc": "Talking head, screencast, animation, combination" },
-        { "path": "video/workflow/index.html", "label": "From idea to MP4", "desc": "Eleven steps, with a review loop" },
-        { "path": "video/hook/index.html", "label": "The hook (first 30 seconds)", "desc": "Required by the assignment" },
-        { "path": "video/script/index.html", "label": "Script and storyboard", "desc": "Words per minute, and the required visual" },
-        { "path": "video/recording/index.html", "label": "Recording: picture and sound", "desc": "Sound first, then picture" },
-        { "path": "video/editing/index.html", "label": "Editing, captions and visuals", "desc": "Cut, pace, captions, end card" },
-        { "path": "video/tools/index.html", "label": "Tools for video", "desc": "Clipchamp, iMovie, CapCut, DaVinci Resolve" },
-        { "path": "video/videos/clipchamp/index.html", "label": "Film: editing with Clipchamp", "desc": "A walkthrough of a free editor" },
-        { "path": "video/export/index.html", "label": "Export and upload", "desc": "File size, format and the streaming-link route" }
-      ] },
-    { "key": "evaluation", "step": 3, "title": "Evaluation", "hub": "submit/index.html", "time": "about 6-8 h",
-      "summary": "Post a draft, present it and get feedback, submit the final version with a reflection, then review classmates.",
-      "pages": [
-        { "path": "submit/where/index.html", "label": "Where does each file go?", "desc": "Every hand-in: where, when, which format" },
-        { "path": "submit/forum-post/index.html", "key": true, "label": "Post your draft", "desc": "Forum post template" },
-        { "path": "submit/oral/index.html", "key": true, "label": "Oral presentation of your draft", "desc": "What to present, and the Pass/Fail criteria" },
-        { "path": "submit/reflection/index.html", "key": true, "label": "Production reflection", "desc": "200-400 words, handed in with the final product" },
-        { "path": "submit/checklists/index.html", "label": "Checklists before you submit", "desc": "Printable lists for poster and video" },
-        { "path": "submit/peer-review/index.html", "key": true, "label": "Peer review", "desc": "Comments on up to 5 classmates, Pass/Fail criteria" },
-        { "path": "submit/resubmission/index.html", "label": "If you do not pass", "desc": "Re-examination, as the syllabus says" }
-      ] }
-  ],
-  "help": { "key": "help", "title": "Help", "hub": "help/index.html",
-    "summary": "Look things up whenever you need them: answers, links, tools and words.",
-    "pages": [
-      { "path": "faq/index.html", "label": "FAQ and I am stuck", "desc": "Common problems and 27 answers" },
-      { "path": "resources/index.html", "label": "Resources", "desc": "Free links, grouped by what you need" },
-      { "path": "tools/index.html", "label": "Tools", "desc": "Nine small tools that run in your browser" },
-      { "path": "glossary/index.html", "label": "Glossary", "desc": "The course terms in plain language" },
-      { "path": "about/accessibility-privacy/index.html", "label": "Accessibility and privacy", "desc": "What the site stores: nothing" },
-      { "path": "about/credits/index.html", "label": "Credits and licences", "desc": "Films, code and resources" }
-    ] },
-  "redirects": {
-    "block-c/index.html": "submit/index.html",
-    "block-a/module-1/index.html": "block-a/index.html",
-    "block-a/module-2/index.html": "block-a/index.html",
-    "block-a/module-3/index.html": "foundation/choose-track/index.html",
-    "block-b/module-4/index.html": "poster/index.html",
-    "block-b/module-5/index.html": "video/index.html",
-    "block-c/module-6/index.html": "submit/index.html",
-    "block-c/module-7/index.html": "help/index.html"
+ "course": "A363TG Popular Science Communication for Engineers",
+ "about": "Single source for the site structure: three steps, their modules and the pages in each module, in order. After editing, run: node scripts/build-nav.js. A step whose page is the overview of its first module has no page of its own.",
+ "steps": [
+  {
+   "num": 1,
+   "title": "Start",
+   "sub": "Get ready and learn the basics",
+   "page": "start/index.html"
+  },
+  {
+   "num": 2,
+   "title": "Choose your track",
+   "sub": "Poster or video? Explain why, then build it",
+   "page": "foundation/choose-track/index.html"
+  },
+  {
+   "num": 3,
+   "title": "Evaluation",
+   "sub": "Show a draft, improve it, hand it in, comment on others",
+   "page": "submit/index.html"
   }
+ ],
+ "modules": [
+  {
+   "key": "get-started",
+   "step": 1,
+   "title": "Get started",
+   "hub": "start/index.html",
+   "time": "about 1 h",
+   "summary": "",
+   "pages": [
+    {
+     "path": "about/index.html",
+     "label": "About the course",
+     "desc": "What you make, and what Pass means"
+    },
+    {
+     "path": "dates/index.html",
+     "label": "Dates and deadlines",
+     "desc": "All dates, with one click to your calendar"
+    }
+   ]
+  },
+  {
+   "key": "foundation",
+   "step": 1,
+   "title": "The foundation",
+   "hub": "foundation/index.html",
+   "time": "about 5-6 h",
+   "summary": "",
+   "pages": [
+    {
+     "path": "foundation/audience/index.html",
+     "label": "Know your audience",
+     "desc": "Six questions that define it"
+    },
+    {
+     "path": "foundation/message/index.html",
+     "label": "Find your core message",
+     "desc": "The one thing that they should remember"
+    },
+    {
+     "path": "foundation/language/index.html",
+     "label": "Explain it simply",
+     "desc": "Six rules, two films and a jargon finder"
+    },
+    {
+     "path": "foundation/visuals/index.html",
+     "label": "Show it: pictures and numbers",
+     "desc": "A visual that explains something"
+    },
+    {
+     "path": "foundation/ai/index.html",
+     "label": "AI in this course",
+     "desc": "Allowed, but it may not do the whole job"
+    },
+    {
+     "path": "foundation/ethics/index.html",
+     "label": "Accuracy, sources and ethics",
+     "desc": "Four things to check"
+    },
+    {
+     "path": "foundation/judge/index.html",
+     "label": "Judge two versions",
+     "desc": "Practise before it counts"
+    }
+   ]
+  },
+  {
+   "key": "choose",
+   "step": 2,
+   "title": "Choose and explain",
+   "hub": "foundation/choose-track/index.html",
+   "time": "about 4-5 h",
+   "summary": "",
+   "pages": [
+    {
+     "path": "foundation/reflection/index.html",
+     "label": "Pre-supervision reflection",
+     "desc": "250-300 words, before the supervision session"
+    },
+    {
+     "path": "foundation/supervision/index.html",
+     "label": "Supervision session",
+     "desc": "Mandatory, not graded"
+    }
+   ],
+   "next": [
+    "poster/index.html",
+    "video/index.html"
+   ]
+  },
+  {
+   "key": "poster",
+   "step": 2,
+   "title": "Poster track",
+   "hub": "poster/index.html",
+   "time": "about 25-30 h including the reflection",
+   "track": true,
+   "summary": "",
+   "pages": [
+    {
+     "path": "poster/assignment/index.html",
+     "label": "The poster assignment",
+     "desc": "What you hand in, and the Pass/Fail criteria"
+    },
+    {
+     "path": "poster/examples/index.html",
+     "label": "Learn from examples",
+     "desc": "Find the problems in Elin's draft"
+    },
+    {
+     "path": "poster/layout/index.html",
+     "label": "Layout and the squint test",
+     "desc": "What the eye sees first"
+    },
+    {
+     "path": "poster/details/index.html",
+     "label": "Text, colour and figures",
+     "desc": "Readable from two metres"
+    },
+    {
+     "path": "poster/export/index.html",
+     "label": "Tools, export and hand-in",
+     "desc": "With a checklist"
+    }
+   ]
+  },
+  {
+   "key": "video",
+   "step": 2,
+   "title": "Video track",
+   "hub": "video/index.html",
+   "time": "about 25-30 h including the reflection",
+   "track": true,
+   "summary": "",
+   "pages": [
+    {
+     "path": "video/assignment/index.html",
+     "label": "The video assignment",
+     "desc": "What you hand in, and the Pass/Fail criteria"
+    },
+    {
+     "path": "video/hook/index.html",
+     "label": "The first 30 seconds",
+     "desc": "Compare two openings"
+    },
+    {
+     "path": "video/script/index.html",
+     "label": "Format, script and storyboard",
+     "desc": "What people hear and see"
+    },
+    {
+     "path": "video/record/index.html",
+     "label": "Record and edit",
+     "desc": "Sound first"
+    },
+    {
+     "path": "video/export/index.html",
+     "label": "Tools, export and hand-in",
+     "desc": "With a checklist"
+    }
+   ]
+  },
+  {
+   "key": "evaluation",
+   "step": 3,
+   "title": "Evaluation",
+   "hub": "submit/index.html",
+   "time": "about 6-8 h",
+   "summary": "",
+   "pages": [
+    {
+     "path": "submit/draft/index.html",
+     "label": "Show your draft",
+     "desc": "Post it, present it, use the feedback",
+     "key": true
+    },
+    {
+     "path": "submit/reflection/index.html",
+     "label": "Production reflection",
+     "desc": "200-400 words, with the final product",
+     "key": true
+    },
+    {
+     "path": "submit/peer-review/index.html",
+     "label": "Peer review",
+     "desc": "Comments on up to 5 classmates",
+     "key": true
+    }
+   ]
+  }
+ ],
+ "help": {
+  "key": "help",
+  "title": "Help",
+  "hub": "help/index.html",
+  "summary": "",
+  "pages": [
+   {
+    "path": "resources/index.html",
+    "label": "Links",
+    "desc": "Free tools and guides"
+   },
+   {
+    "path": "about/site/index.html",
+    "label": "About this site",
+    "desc": "Privacy, accessibility and credits"
+   },
+   {
+    "path": "search/index.html",
+    "label": "Search",
+    "desc": "Find a word on any page"
+   }
+  ]
+ },
+ "redirects": {
+  "block-a/": "start/",
+  "block-a/module-1/": "start/",
+  "block-a/module-2/": "start/",
+  "lecture/": "start/",
+  "example/": "start/",
+  "outcomes/": "about/",
+  "about/accessibility-privacy/": "about/site/",
+  "about/credits/": "about/site/",
+  "foundation/videos/": "foundation/",
+  "foundation/audience-canvas/": "foundation/audience/",
+  "foundation/videos/better-conversations/": "foundation/audience/",
+  "foundation/explain/": "foundation/language/",
+  "foundation/videos/talk-nerdy/": "foundation/language/",
+  "foundation/videos/explain-complicated/": "foundation/language/",
+  "foundation/data/": "foundation/visuals/",
+  "foundation/videos/best-stats/": "foundation/visuals/",
+  "foundation/videos/art-of-communicating/": "foundation/ethics/",
+  "block-b/": "foundation/choose-track/",
+  "block-a/module-3/": "foundation/choose-track/",
+  "block-b/module-4/": "poster/",
+  "poster/workflow/": "poster/",
+  "poster/principles/": "poster/",
+  "block-b/module-5/": "video/",
+  "video/workflow/": "video/",
+  "video/principles/": "video/",
+  "poster/exit/": "poster/assignment/",
+  "poster/anatomy/": "poster/layout/",
+  "poster/hierarchy/": "poster/layout/",
+  "poster/videos/better-poster/": "poster/layout/",
+  "poster/type-colour/": "poster/details/",
+  "poster/figures/": "poster/details/",
+  "poster/tools/": "poster/export/",
+  "video/examples/": "video/hook/",
+  "video/formats/": "video/script/",
+  "video/recording/": "video/record/",
+  "video/editing/": "video/record/",
+  "video/tools/": "video/export/",
+  "video/videos/clipchamp/": "video/export/",
+  "block-c/": "submit/",
+  "block-c/module-6/": "submit/",
+  "submit/where/": "submit/",
+  "submit/resubmission/": "submit/",
+  "submit/checklists/": "submit/",
+  "submit/forum-post/": "submit/draft/",
+  "submit/oral/": "submit/draft/",
+  "block-c/module-7/": "help/",
+  "faq/": "help/",
+  "glossary/": "help/",
+  "tools/": "help/"
+ }
 }

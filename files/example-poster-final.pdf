@@ -1,0 +1,31 @@
+OCR completed for /local-mount/C/Users/micha/Desktop/Communikation/Webbsida/files/example-poster-final.pdf.
+- Pages: 1 (/home/user/tool-results/ocr/1bb6e178-67a8-81a2-9b4f-f9a095160800/pages)
+- Extracted images: 2
+- Images: /home/user/tool-results/ocr/1bb6e178-67a8-81a2-9b4f-f9a095160800/images
+- Manifest: /home/user/tool-results/ocr/1bb6e178-67a8-81a2-9b4f-f9a095160800/manifest.json
+
+Extracted images are figures, charts, photos, and diagrams; their pixels are not in this transcript. To answer a visual question about one of them, run `const res = await tools.uploads.analyze_image({ path: "<image-path>", question: "<what you need to know>" })` inside `run_typescript`. It sends the image to a vision model and returns a text description. Return the whole result (e.g. `return JSON.stringify(res)`) and read the fields you need rather than assuming a specific field name.
+
+--- Page 1 ---
+
+# Some bridges break from the inside. Sensors can warn us in time.
+
+You cannot see it when you drive across. But the bridge can tell us.
+
+Salt and water on winter roads
+
+[Extracted image: /home/user/tool-results/ocr/1bb6e178-67a8-81a2-9b4f-f9a095160800/images/001-001-img-0.jpeg]
+
+1. Salt water gets in through tiny holes in the concrete.
+2. The steel rusts and swells and cracks the concrete from the inside.
+3. The sensor sends a warning before anyone can see a crack.
+
+## An early warning gives us time
+
+[Extracted image: /home/user/tool-results/ocr/1bb6e178-67a8-81a2-9b4f-f9a095160800/images/001-002-img-1.jpeg]
+
+## If a bridge could talk, what would you ask it?
+
+Engineers decide what to measure, and what to do when the warning comes.
+
+Elin Example, A363TG, University of Borås. Source: own laboratory test. Drawing: own work. Timeline not to scale. (Made-up student project.)

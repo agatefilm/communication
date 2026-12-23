@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Inställningar för kursansvarig | A363TG</title>
-<link rel="stylesheet" href="../css/style.css">
+<title>Inställningar för kursansvarig | A363TG Popular Science Communication</title>
+<link rel="stylesheet" href="../css/style.css?v=78b4550c">
 <script src="../config.js"></script>
 <style>
 .fld{display:block;margin:0 0 14px}
@@ -29,19 +29,21 @@ table.dates input{font:inherit;padding:6px 8px;border:2px solid var(--kant);bord
 ul.checks li{padding:3px 0}
 .btnrow2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sticky-dl{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--kant);padding:12px 18px;z-index:30;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+@media(max-width:760px){table.dates{display:block;overflow-x:auto;position:relative}}
+fieldset{min-width:0}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-top"><div class="wrap topbar">
   <a class="brand" href="../index.html">A363TG · Popular Science Communication</a>
-  <nav class="mainnav" aria-label="Tillbaka"><a class="aux" href="../index.html">Till kurssajten</a><a class="aux" href="../lecture/index.html">Föreläsningssidan</a><a class="aux" href="../dates/index.html">Datumsidan</a></nav>
+  <nav class="mainnav" aria-label="Tillbaka"><a class="aux" href="../index.html">Till kurssajten</a><a class="aux" href="../start/index.html">Startsidan</a><a class="aux" href="../dates/index.html">Datumsidan</a></nav>
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
   <div class="eyebrow">För kursansvarig</div>
   <h1>Inställningar</h1>
-  <p class="lead">Föreläsningen från HB Play, länkar till Canvas och datum för varje kursomgång, utan att du behöver redigera kod.</p>
+  <p class="lead">Kursens fyra filmer från HB Play, länkar till Canvas och datum för varje kursomgång, utan att du behöver redigera kod.</p>
 </div></div>
 <div class="pagewrap bare">
 <div class="panel">
@@ -52,30 +54,19 @@ ul.checks li{padding:3px 0}
     <li>Klicka <strong>Ladda ner config.js</strong> längst ner. Ersätt filen <code>Webbsida/config.js</code> med den nya och publicera (pusha till GitHub).</li>
   </ol>
   <p class="hint">Sajten är statisk och har ingen server, därför kan sidan inte spara själv. Den sparar heller inget i webbläsaren: laddar du om sidan börjar du från den config.js som ligger publicerad.</p>
-  <p class="toc"><a href="#p_lecture">1 Föreläsning</a><a href="#p_canvas">2 Canvas-länkar</a><a href="#p_term">3 Kursomgång och datum</a><a href="#p_info">4 Tillfällen</a><a href="#p_videos">5 Filmer</a><a href="#p_tocanvas">6 Länkar från Canvas</a></p>
+  <p class="toc"><a href="#p_lecture">1 Kursens filmer</a><a href="#p_canvas">2 Canvas-länkar</a><a href="#p_term">3 Kursomgång och datum</a><a href="#p_info">4 Tillfällen</a><a href="#p_videos">5 YouTube-filmer</a><a href="#p_tocanvas">6 Länkar från Canvas</a></p>
   <div class="notebox info"><h3>Att göra innan publicering</h3><ul class="checks" id="tasks"></ul></div>
 </div>
 
 <form id="cfgform" onsubmit="return false">
 
 <div class="panel" id="p_lecture">
-  <h2>1. Föreläsningen (HB Play)</h2>
-  <p class="hint">I HB Play: öppna filmen, välj dela/bädda in och kopiera inbäddningskoden av typen <strong>iframe</strong> (den börjar med <code>&lt;iframe</code>). Klistra in hela koden nedan. Det går också att klistra in bara adressen som står i <code>src="..."</code>. Så länge fältet är tomt visar föreläsningssidan en platshållare.</p>
-  <label class="fld"><span>Inbäddningskod från HB Play (Kaltura) <em class="stat" id="st_embed"></em></span>
-    <textarea id="f_embed" data-path="lecture.recordingUrl" placeholder='&lt;iframe src="https://..." ...&gt;&lt;/iframe&gt;'></textarea></label>
-  <p class="hint" id="embedinfo"></p>
-  <div class="btnrow2"><button type="button" class="btn secondary" id="testembed">Förhandsgranska spelaren här</button><span class="hint">Laddar spelaren från HB Play på den här sidan, så att du ser att koden fungerar.</span></div>
+  <h2>1. Kursens fyra filmer (HB Play)</h2>
+  <p class="hint">I HB Play: öppna filmen, välj dela/bädda in och kopiera inbäddningskoden av typen <strong>iframe</strong> (den börjar med <code>&lt;iframe</code>). Klistra in hela koden vid rätt film. Så länge ett fält är tomt visar sidan en platshållare, och studenten kan läsa filmen som bilder med text. Du kan lägga in filmerna en i taget.</p>
+  <div id="filmfields"></div>
   <div id="embedpreview"></div>
-  <div class="row">
-    <label class="fld"><span>Vanlig länk till filmen i HB Play <em class="stat" data-statfor="lecture.watchUrl"></em></span><input type="text" data-path="lecture.watchUrl" data-url="1" placeholder="https://play.hb.se/..."><small class="hint">Reservlänk under spelaren: "Open the lecture on HB Play instead".</small></label>
-    <label class="fld"><span>Länk till bildspelet (PDF) <em class="stat" data-statfor="lecture.slidesUrl"></em></span><input type="text" data-path="lecture.slidesUrl" data-url="1" placeholder="https://..."><small class="hint">Knappen "Download the slides". Tom = knappen döljs.</small></label>
-  </div>
-  <div class="row">
-    <label class="fld"><span>Titel</span><input type="text" data-path="lecture.title"></label>
-    <label class="fld"><span>Längd (visas som etikett)</span><input type="text" data-path="lecture.duration" placeholder="about 13 minutes"></label>
-  </div>
   <label class="fld"><input type="checkbox" id="f_autoload"> Visa spelaren direkt när sidan öppnas.
-    <small class="hint" style="display:block">Ej ikryssad (rekommenderas): spelaren laddas först när studenten klickar på "Load lecture video". Då kontaktar webbläsaren HB Play först efter ett aktivt val, vilket stämmer med sajtens integritetslöfte.</small></label>
+    <small class="hint" style="display:block">Ej ikryssad (rekommenderas): spelaren laddas först när studenten klickar på "Load the film". Då kontaktar webbläsaren HB Play först efter ett aktivt val, vilket stämmer med sajtens integritetslöfte.</small></label>
 </div>
 
 <div class="panel" id="p_canvas">
@@ -105,7 +96,7 @@ ul.checks li{padding:3px 0}
     <button type="button" class="btn" id="nt_create">Skapa kursomgång</button> <span id="nt_msg" class="hint" role="status"></span>
   </div>
   <label class="fld"><span>Namn på omgången du visar</span><input type="text" id="f_termlabel"></label>
-  <table class="dates"><thead><tr><th scope="col">Steg</th><th scope="col">Datum</th><th scope="col">Tid (valfri)</th><th scope="col">Rekommenderas före (valfri)</th><th scope="col">Kontroll</th></tr></thead><tbody id="datebody"></tbody></table>
+  <div class="tablewrap"><table class="dates"><thead><tr><th scope="col">Steg</th><th scope="col">Datum</th><th scope="col">Tid (valfri)</th><th scope="col">Rekommenderas före (valfri)</th><th scope="col">Kontroll</th></tr></thead><tbody id="datebody"></tbody></table></div>
   <div class="notebox info" style="margin-top:14px"><h3>Kontroll av ordning och arbetsdagar</h3><ul class="checks" id="datecheck"></ul></div>
   <label class="fld"><span>Helgdagar som ska ge varning (ett datum per rad, ÅÅÅÅ-MM-DD)</span><textarea id="f_holidays"></textarea><small class="hint" style="display:block">Gäller alla omgångar. När du skapar en ny omgång läggs jul, annandag jul, nyårsafton, nyårsdagen och trettondedagen för det året till automatiskt.</small></label>
 </div>
@@ -128,7 +119,7 @@ ul.checks li{padding:3px 0}
   <h2>6. Länkar från Canvas till sajten</h2>
   <p class="hint">Lägg dessa i Canvas (som extern URL i en modul eller som länkar på en sida), med texten "Guide on the course website".</p>
   <label class="fld"><span>Sajtens publicerade adress</span><input type="text" data-path="siteUrl" data-url="1" placeholder="https://användare.github.io/a363tg/"><small class="hint" style="display:block">Används för länkarna nedan. Tomt = adressen som den här sidan är öppnad från.</small></label>
-  <table class="data"><thead><tr><th scope="col">Plats i Canvas</th><th scope="col">Länk till sajten</th><th scope="col"><span class="visually-hidden">Kopiera</span></th></tr></thead><tbody id="tocanvas"></tbody></table>
+  <div class="tablewrap"><table class="data"><thead><tr><th scope="col">Plats i Canvas</th><th scope="col">Länk till sajten</th><th scope="col"><span class="visually-hidden">Kopiera</span></th></tr></thead><tbody id="tocanvas"></tbody></table></div>
 </div>
 
 <div class="panel">
@@ -187,25 +178,33 @@ ul.checks li{padding:3px 0}
     return i;
   }
 
-  /* ---------- 1. lecture ---------- */
-  var embed = $("f_embed");
-  embed.value = get("lecture.recordingUrl");
-  function checkEmbed(){
-    var raw = embed.value.trim(), src = embedSrc(raw), st = $("st_embed"), info = $("embedinfo");
-    var ok = raw === "" || isHttps(src);
-    embed.classList.toggle("invalid", !ok);
-    if (!raw){ st.textContent="saknas: platshållare visas"; st.className="stat missing"; info.textContent=""; }
-    else if (ok){ st.textContent="ok"; st.className="stat ok"; info.textContent="Adressen som bäddas in: " + src; }
-    else if (/<script/i.test(raw)){ st.textContent="fel typ av kod"; st.className="stat bad"; info.textContent="Det här är en inbäddning med <script>. Välj inbäddningskoden av typen iframe i HB Play i stället."; }
-    else { st.textContent="hittar ingen https-adress"; st.className="stat bad"; info.textContent="Koden ska innehålla <iframe src=\"https://...\"> eller vara en adress som börjar med https://."; }
-    return ok;
-  }
-  embed.addEventListener("input", function(){ checkEmbed(); $("embedpreview").innerHTML=""; refresh(); });
-  checkEmbed();
-  $("testembed").addEventListener("click", function(){
-    var src = embedSrc(embed.value), box=$("embedpreview"); box.innerHTML="";
-    if (!isHttps(src)){ box.textContent = "Ingen giltig inbäddningskod att förhandsgranska."; return; }
-    var f=document.createElement("iframe"); f.src=src; f.title="Förhandsgranskning av föreläsningen"; f.setAttribute("allowfullscreen",""); f.setAttribute("allow","autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"); box.appendChild(f);
+  /* ---------- 1. the four course films ---------- */
+  var embeds = {};
+  Object.keys(cfg.lectures || {}).forEach(function(k){
+    var F = cfg.lectures[k], h = document.createElement("h3"), w = document.createElement("p");
+    h.textContent = F.title || k; w.className = "hint"; w.textContent = "Visas på: " + (F.page || "");
+    var l = document.createElement("label"), sp = document.createElement("span"), st = document.createElement("em"), ta = document.createElement("textarea"), info = document.createElement("p"), bt = document.createElement("button");
+    l.className = "fld"; sp.textContent = "Inbäddningskod från HB Play "; st.className = "stat"; sp.appendChild(st); l.appendChild(sp);
+    ta.id = "f_embed_" + k; ta.placeholder = '<iframe src="https://..." ...></iframe>'; ta.value = F.recordingUrl || ""; l.appendChild(ta);
+    info.className = "hint"; bt.type = "button"; bt.className = "btn secondary small"; bt.textContent = "Förhandsgranska";
+    [h, w, l, info, bt].forEach(function(e){ $("filmfields").appendChild(e); });
+    makeField($("filmfields"), "lectures." + k + ".watchUrl", "Vanlig länk till filmen (valfri)", { url: true, placeholder: "https://play.hb.se/..." });
+    embeds[k] = { el: ta, check: function(){
+      var raw = ta.value.trim(), src = embedSrc(raw), ok = raw === "" || isHttps(src);
+      ta.classList.toggle("invalid", !ok);
+      if (!raw){ st.textContent="saknas: platshållare visas"; st.className="stat missing"; info.textContent=""; }
+      else if (ok){ st.textContent="ok"; st.className="stat ok"; info.textContent="Adressen som bäddas in: " + src; }
+      else if (/<script/i.test(raw)){ st.textContent="fel typ av kod"; st.className="stat bad"; info.textContent="Det här är en inbäddning med <script>. Välj inbäddningskoden av typen iframe i HB Play i stället."; }
+      else { st.textContent="hittar ingen https-adress"; st.className="stat bad"; info.textContent="Koden ska innehålla <iframe src=\"https://...\"> eller vara en adress som börjar med https://."; }
+      return ok;
+    } };
+    ta.addEventListener("input", function(){ embeds[k].check(); $("embedpreview").innerHTML=""; refresh(); });
+    embeds[k].check();
+    bt.addEventListener("click", function(){
+      var src = embedSrc(ta.value), box=$("embedpreview"); box.innerHTML="";
+      if (!isHttps(src)){ box.textContent = "Ingen giltig inbäddningskod att förhandsgranska."; return; }
+      var f=document.createElement("iframe"); f.src=src; f.title="Förhandsgranskning: " + (F.title || k); f.setAttribute("allowfullscreen",""); f.setAttribute("allow","autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"); box.appendChild(f); box.scrollIntoView({block:"nearest"});
+    });
   });
   $("f_autoload").checked = cfg.flags.lectureClickToLoad === false;
   $("f_autoload").addEventListener("change", refresh);
@@ -349,7 +348,7 @@ ul.checks li{padding:3px 0}
   });
 
   /* ---------- 6. links from Canvas to the site ---------- */
-  var PAGES = [["Start / Information","index.html"],["Start here (15 min)","start/index.html"],["Lecture","lecture/index.html"],["Step 1: Start","block-a/index.html"],["The foundation","foundation/index.html"],["The five films","foundation/videos/index.html"],["Step 2: Choose your track","block-b/index.html"],["Pre-supervision reflection","foundation/reflection/index.html"],["Poster track","poster/index.html"],["Video track","video/index.html"],["Step 3: Evaluation","submit/index.html"],["Oral presentation","submit/oral/index.html"],["Peer review","submit/peer-review/index.html"],["Dates and deadlines","dates/index.html"],["Help","help/index.html"]];
+  var PAGES = [["Home","index.html"],["Step 1: Start","start/index.html"],["Dates","dates/index.html"],["The foundation","foundation/index.html"],["AI in this course","foundation/ai/index.html"],["Step 2: Choose your track","foundation/choose-track/index.html"],["Pre-supervision reflection","foundation/reflection/index.html"],["Supervision session","foundation/supervision/index.html"],["Poster track","poster/index.html"],["Video track","video/index.html"],["Step 3: Evaluation","submit/index.html"],["Show your draft","submit/draft/index.html"],["Production reflection","submit/reflection/index.html"],["Peer review","submit/peer-review/index.html"],["Help","help/index.html"]];
   function siteBase(){
     var b = String(cfg.siteUrl || "").trim();
     if (isHttps(b)) return b.replace(/index\.html$/,"").replace(/\/?$/,"/");
@@ -370,10 +369,9 @@ ul.checks li{padding:3px 0}
   /* ---------- output ---------- */
   function collect(){
     document.querySelectorAll("[data-path]").forEach(function(inp){
-      if (inp === embed) return;
       set(inp.getAttribute("data-path"), inp.value.trim());
     });
-    set("lecture.recordingUrl", embedSrc(embed.value));
+    Object.keys(embeds).forEach(function(k){ set("lectures." + k + ".recordingUrl", embedSrc(embeds[k].el.value)); });
     cfg.flags.lectureClickToLoad = !$("f_autoload").checked;
     var act = cfg.terms[cfg.activeTerm] || {};
     cfg.term = cfg.activeTerm; cfg.kurs.ar = cfg.activeTerm; cfg.kurs.uppdaterad = cfg.kurs.updated;
@@ -383,7 +381,7 @@ ul.checks li{padding:3px 0}
   function text(){ return "/* A363TG course website configuration, written by settings/index.html on " + today() + ".\n   All dates, links, names and videos live here so the site can be reused next year.\n   Privacy: no student data and no sharing links (OneDrive links stay in Canvas). */\nwindow.COURSE = " + JSON.stringify(collect(), null, 2) + ";\n"; }
   function tasks(){
     var c = collect(), out = [];
-    if (!isHttps(c.lecture.recordingUrl || "")) out.push("Föreläsningen är inte inbäddad (platshållaren visas).");
+    var nf = Object.keys(c.lectures || {}).filter(function(k){ return !isHttps(c.lectures[k].recordingUrl || ""); }); if (nf.length) out.push(nf.length + " av kursens filmer är inte inbäddade (platshållaren visas).");
     var empty = Object.keys(c.canvas||{}).filter(function(k){ return !c.canvas[k]; });
     if (empty.length) out.push(empty.length + " Canvas-länk(ar) är tomma.");
     var act = (c.terms[c.activeTerm]||{}).steps || {};
@@ -397,8 +395,8 @@ ul.checks li{padding:3px 0}
   }
   function refresh(){ collect(); canvasCount(); dateChecks(); renderToCanvas(); tasks(); $("preview").textContent = text(); }
   function allValid(){
-    var ok = checkEmbed();
-    document.querySelectorAll("[data-path]").forEach(function(i){ if (i !== embed && !checkField(i)) ok = false; });
+    var ok = true; Object.keys(embeds).forEach(function(k){ if (!embeds[k].check()) ok = false; });
+    document.querySelectorAll("[data-path]").forEach(function(i){ if (!checkField(i)) ok = false; });
     if (hol.classList.contains("invalid")) ok = false;
     return ok;
   }
@@ -414,7 +412,7 @@ ul.checks li{padding:3px 0}
   });
   $("copyall").addEventListener("click", function(){ if (!allValid()){ status("Rätta de röda fälten först."); return; } copy(text(), "config.js kopierad."); });
 
-  document.querySelectorAll("[data-path]").forEach(function(inp){ if (inp !== embed) bind(inp); });
+  document.querySelectorAll("[data-path]").forEach(function(inp){ bind(inp); });
   fillTermSelects(); showHolidays(); renderDates(); refresh();
 })();
 </script>

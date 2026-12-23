@@ -128,6 +128,33 @@
     }
   }
 
+  /* calendar file with all dates of the active term; built in the browser, nothing is sent */
+  function utcStamp(when) {
+    var guess = new Date(when + ":00Z"), f = new Intl.DateTimeFormat("en-GB", { timeZone: C.timezone || "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }), o = {};
+    f.formatToParts(guess).forEach(function (p) { o[p.type] = p.value; });
+    var off = Date.UTC(+o.year, o.month - 1, +o.day, +o.hour, +o.minute) - guess.getTime();
+    return new Date(guess.getTime() - off).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  }
+  function icsText() {
+    var steps = ((C.terms || {})[C.activeTerm] || {}).steps || {}, L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//A363TG//Course dates//EN", "CALSCALE:GREGORIAN"], stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""), n = 0;
+    Object.keys(steps).forEach(function (k) {
+      var s = steps[k]; if (!s.when) return; n++;
+      var d = s.when.slice(0, 10).replace(/-/g, ""), next = new Date(s.when.slice(0, 10) + "T00:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
+      L.push("BEGIN:VEVENT", "UID:" + k + "-" + C.activeTerm + "@a363tg", "DTSTAMP:" + stamp);
+      if (s.when.length > 10) L.push("DTSTART:" + utcStamp(s.when), "DTEND:" + utcStamp(s.when));
+      else L.push("DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + next.toISOString().slice(0, 10).replace(/-/g, ""));
+      L.push("SUMMARY:A363TG: " + s.label.replace(/([,;])/g, "\\$1"), "DESCRIPTION:Canvas is the official source for all dates.", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:A363TG", "TRIGGER:-P1D", "END:VALARM", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR"); return n ? L.join("\r\n") + "\r\n" : "";
+  }
+  function icsButtons() {
+    var bs = document.querySelectorAll("[data-ics]");
+    for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () {
+      var a = document.createElement("a"), url = URL.createObjectURL(new Blob([icsText()], { type: "text/calendar;charset=utf-8" }));
+      a.href = url; a.download = "A363TG_dates_" + C.activeTerm + ".ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+
   function fillVideoMeta() {
     var els = document.querySelectorAll("[data-video-meta]");
     for (var i = 0; i < els.length; i++) {
@@ -208,40 +235,26 @@
     if (m) v = m[1] || m[2] || "";
     return v.replace(/&amp;/g, "&");
   }
-  function lectureEntry(key) {
-    if (C.lectures && !Array.isArray(C.lectures) && C.lectures[key]) return C.lectures[key];
-    if (Array.isArray(C.lectures)) { for (var i = 0; i < C.lectures.length; i++) if (C.lectures[i].id === key) return C.lectures[i]; }
-    return C.lecture || {};
-  }
+  /* config.js: lectures.film1 to film4. Each film block in the pages is <div data-film="film1"> with a placeholder and a player */
+  function lectureEntry(key) { return (C.lectures || {})[key] || {}; }
   function fillLecture() {
-    var ready = document.querySelectorAll("[data-lecture-ready]");
-    var pend = document.querySelectorAll("[data-lecture-pending]");
-    var L = lectureEntry("lecture");
-    var hasRec = !!hbEmbedSrc(L.recordingUrl);
-    var i;
-    for (i = 0; i < ready.length; i++) ready[i].hidden = !hasRec;
-    for (i = 0; i < pend.length; i++) pend[i].hidden = hasRec;
-    var f = document.querySelectorAll("[data-lecture]");
-    for (i = 0; i < f.length; i++) {
-      var k = f[i].getAttribute("data-lecture");
-      if (k === "date") { var st = step("lecture"); if (st && st.when) f[i].textContent = fmtLong(st.when); else if (L.date) f[i].textContent = L.date; }
-      else if (L[k]) f[i].textContent = L[k];
-    }
-    var links = document.querySelectorAll("[data-lecture-link]");
-    for (i = 0; i < links.length; i++) {
-      var u = L[links[i].getAttribute("data-lecture-link")];
-      if (validUrl(u)) { links[i].setAttribute("href", u); links[i].setAttribute("target", "_blank"); links[i].setAttribute("rel", "noopener noreferrer"); }
-      else links[i].hidden = true;
+    var films = document.querySelectorAll("[data-film]");
+    for (var i = 0; i < films.length; i++) {
+      var L = lectureEntry(films[i].getAttribute("data-film")), has = validUrl(hbEmbedSrc(L.recordingUrl));
+      var ready = films[i].querySelector("[data-film-ready]"), pend = films[i].querySelector("[data-film-pending]"), link = films[i].querySelector("[data-film-link]");
+      if (ready) ready.hidden = !has;
+      if (pend) pend.hidden = has;
+      if (link) { if (validUrl(L.watchUrl)) { link.setAttribute("href", L.watchUrl); link.setAttribute("target", "_blank"); link.setAttribute("rel", "noopener noreferrer"); } else link.hidden = true; }
     }
   }
   function initHbPlay() {
     var els = document.querySelectorAll("[data-hbplay]");
     for (var i = 0; i < els.length; i++) {
       (function (el) {
-        var L = lectureEntry(el.getAttribute("data-hbplay") || "lecture");
+        var L = lectureEntry(el.getAttribute("data-hbplay"));
         var src = hbEmbedSrc(L.recordingUrl);
         if (!validUrl(src)) return;
-        var title = el.getAttribute("data-title") || L.title || "Lecture";
+        var title = el.getAttribute("data-title") || L.title || "Course film";
         var box = document.createElement("div");
         box.className = "ytfacade";
         var inner = document.createElement("div");
@@ -253,11 +266,11 @@
         var strong = document.createElement("strong");
         strong.textContent = title;
         var p = document.createElement("p");
-        p.textContent = "The lecture is hosted on HB Play (University of Borås). Loading it connects your browser to the video service. The recording has captions and the full script is available below.";
+        p.textContent = "This film is on HB Play (University of Borås). When you load it, your browser connects to HB Play. You can also read the film below.";
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn";
-        btn.textContent = "Load lecture video";
+        btn.textContent = "Load the film";
         inner.appendChild(icon); inner.appendChild(strong); inner.appendChild(p); inner.appendChild(btn);
         box.appendChild(inner);
         el.appendChild(box);
@@ -283,7 +296,7 @@
   function nextStep() {
     var els = document.querySelectorAll("[data-nextstep]");
     if (!els.length) return;
-    var order = ["preReflection", "supervision", "lecture", "draftPost", "oral", "finalDue", "commentsDue", "peerReviewDoc"];
+    var order = ["preReflection", "supervision", "draftPost", "oral", "finalDue", "commentsDue", "peerReviewDoc"];
     var now = new Date();
     var found = null;
     for (var i = 0; i < order.length; i++) {
@@ -301,7 +314,7 @@
   function init() {
     fillKursText();
     fillCanvasLinks();
-    fillDates();
+    fillDates(); icsButtons();
     fillVideoMeta();
     initYoutube();
     fillLecture();

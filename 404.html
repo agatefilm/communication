@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | A363TG Popular Science Communication</title>
+<style>body{font:18px/1.6 Arial,Helvetica,sans-serif;color:#152938;background:#FEFCF6;max-width:640px;margin:12vh auto;padding:0 20px}h1{font-family:Georgia,serif}a{color:#476D88}</style>
+</head>
+<body>
+<main><h1>This page does not exist</h1><p>It may have moved. <a id="home" href="/">Go to the start page of the course</a>.</p></main>
+<script>
+(function () {
+  var MOVED = {"block-a/":"start/","block-a/module-1/":"start/","block-a/module-2/":"start/","lecture/":"start/","example/":"start/","outcomes/":"about/","about/accessibility-privacy/":"about/site/","about/credits/":"about/site/","foundation/videos/":"foundation/","foundation/audience-canvas/":"foundation/audience/","foundation/videos/better-conversations/":"foundation/audience/","foundation/explain/":"foundation/language/","foundation/videos/talk-nerdy/":"foundation/language/","foundation/videos/explain-complicated/":"foundation/language/","foundation/data/":"foundation/visuals/","foundation/videos/best-stats/":"foundation/visuals/","foundation/videos/art-of-communicating/":"foundation/ethics/","block-b/":"foundation/choose-track/","block-a/module-3/":"foundation/choose-track/","block-b/module-4/":"poster/","poster/workflow/":"poster/","poster/principles/":"poster/","block-b/module-5/":"video/","video/workflow/":"video/","video/principles/":"video/","poster/exit/":"poster/assignment/","poster/anatomy/":"poster/layout/","poster/hierarchy/":"poster/layout/","poster/videos/better-poster/":"poster/layout/","poster/type-colour/":"poster/details/","poster/figures/":"poster/details/","poster/tools/":"poster/export/","video/examples/":"video/hook/","video/formats/":"video/script/","video/recording/":"video/record/","video/editing/":"video/record/","video/tools/":"video/export/","video/videos/clipchamp/":"video/export/","block-c/":"submit/","block-c/module-6/":"submit/","submit/where/":"submit/","submit/resubmission/":"submit/","submit/checklists/":"submit/","submit/forum-post/":"submit/draft/","submit/oral/":"submit/draft/","block-c/module-7/":"help/","faq/":"help/","glossary/":"help/","tools/":"help/"};
+  var p = location.pathname.replace(/index\.html$/, ""), seg = p.split("/")[1];
+  document.getElementById("home").href = /github\.io$/.test(location.hostname) && seg ? "/" + seg + "/" : "/";
+  Object.keys(MOVED).sort(function (a, b) { return b.length - a.length; }).some(function (old) {
+    var o = "/" + old; if (p.slice(-o.length) !== o) return false;
+    location.replace(p.slice(0, p.length - old.length) + MOVED[old]); return true;
+  });
+})();
+</script>
+</body>
+</html>

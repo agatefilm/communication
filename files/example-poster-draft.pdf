@@ -1,0 +1,53 @@
+OCR completed for /local-mount/C/Users/micha/Desktop/Communikation/Webbsida/files/example-poster-draft.pdf.
+- Pages: 1 (/home/user/tool-results/ocr/56eaa958-b034-8c73-89a3-abaa605536b8/pages)
+- Extracted images: 2
+- Images: /home/user/tool-results/ocr/56eaa958-b034-8c73-89a3-abaa605536b8/images
+- Manifest: /home/user/tool-results/ocr/56eaa958-b034-8c73-89a3-abaa605536b8/manifest.json
+
+Extracted images are figures, charts, photos, and diagrams; their pixels are not in this transcript. To answer a visual question about one of them, run `const res = await tools.uploads.analyze_image({ path: "<image-path>", question: "<what you need to know>" })` inside `run_typescript`. It sends the image to a vision model and returns a text description. Return the whole result (e.g. `return JSON.stringify(res)`) and read the fields you need rather than assuming a specific field name.
+
+--- Page 1 ---
+
+# Structural Health Monitoring of Reinforced Concrete Bridges Using Embedded Electrochemical Sensors
+
+Elin Example, Civil Engineering, A363TG, University of Borås
+
+## Introduction
+
+Reinforced concrete (RC) bridges constitute a substantial part of the transport infrastructure and are exposed to chloride ingress from de-icing salts.
+
+Chloride-induced depassivation of the reinforcement initiates corrosion, whereby expansive corrosion products generate tensile stresses in the cover zone, resulting in cracking and eventually spalling. Structural health monitoring (SHM) by means of embedded sensors has been proposed as a complement to periodic visual inspection.
+
+## Aim
+
+The aim of the project is to investigate how embedded sensors can be utilised for early detection of reinforcement corrosion in RC bridge decks, and to evaluate their potential in relation to conventional inspection intervals.
+
+## Method
+
+A literature study was conducted, followed by a laboratory trial in which test specimens were cast with embedded electrochemical sensors at three depths. The specimens were exposed to wetting and drying cycles with NaCl solution. Half-cell potential (HCP) and linear polarisation resistance (LPR) were logged. Specimens were inspected visually at each interval, and the crack width was measured when applicable. The data were processed and compared between depths.
+
+## Results
+
+The sensors registered a potential drop prior to the occurrence of visible surface cracking in all specimens. The LPR signal showed corresponding behaviour. The deviation between depths was consistent with the expected ingress profile. See Figure 1.
+
+[Extracted image: /home/user/tool-results/ocr/56eaa958-b034-8c73-89a3-abaa605536b8/images/001-001-img-0.jpeg]
+
+Figure 1. HCP over time for S1, S2 and S3.
+
+[Extracted image: /home/user/tool-results/ocr/56eaa958-b034-8c73-89a3-abaa605536b8/images/001-002-img-1.jpeg]
+
+A bridge.
+
+## Discussion
+
+The results indicate that embedded sensors may provide an indication of corrosion initiation at an earlier stage than visual inspection. The long-term durability of the sensors, the data management and the cost need to be studied further. The number of specimens was limited and the exposure was accelerated.
+
+## Conclusion
+
+Embedded sensors have potential for early detection of corrosion in RC structures and can support maintenance planning.
+
+## References
+
+[1] Example, A. (2024). Made-up reference one.
+[2] Example, B. (2023). Made-up reference two.
+[3] Example, C. (2021). Made-up reference three.

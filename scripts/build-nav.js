@@ -7,7 +7,7 @@
      - page lists between <!--nav:pages--> and <!--/nav:pages--> (module overview pages)
      - module cards between <!--nav:modules--> and <!--/nav:modules--> (step pages)
      - the step overview between <!--nav:home--> and <!--/nav:home--> (home page)
-     - small redirect pages for old addresses (data/modules.json "redirects")
+     - 404.html, which sends old addresses to the right page (data/modules.json "redirects")
    It stores nothing and adds no scripts. Run after any change to data/modules.json:  node scripts/build-nav.js */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -63,12 +63,12 @@ function header(p, up) {
   const L = x => up + x;
   const loc = locate(p), sp = stepPage[p];
   const curStep = sp ? sp.num : loc && loc.mod.step ? loc.mod.step : 0;
-  const inHelp = loc && loc.mod === HELP;
+  const inHelp = loc && loc.mod === HELP && p !== "search/index.html";
   const items = STEPS.map(s => {
     const target = s.page, cur = curStep === s.num;
     return `<a class="step${cur ? " cur" : ""}" href="${L(target)}"${p === target ? ' aria-current="page"' : ""}><span class="stepno" aria-hidden="true">${s.num}</span><span class="steptxt">${esc(s.title)}</span></a>`;
   }).join("");
-  const aux = `<a class="aux${p === "dates/index.html" ? " cur" : ""}" href="${L("dates/index.html")}"${p === "dates/index.html" ? ' aria-current="page"' : ""}>Dates</a><a class="aux${inHelp ? " cur" : ""}" href="${L(HELP.hub)}"${p === HELP.hub ? ' aria-current="page"' : ""}>Help</a>`;
+  const aux = `<a class="aux${p === "dates/index.html" ? " cur" : ""}" href="${L("dates/index.html")}"${p === "dates/index.html" ? ' aria-current="page"' : ""}>Dates</a><a class="aux${inHelp ? " cur" : ""}" href="${L(HELP.hub)}"${p === HELP.hub ? ' aria-current="page"' : ""}>Help</a><a class="aux${p === "search/index.html" ? " cur" : ""}" href="${L("search/index.html")}"${p === "search/index.html" ? ' aria-current="page"' : ""}>Search</a>`;
   const home = `<a class="aux home${p === "index.html" ? " cur" : ""}" href="${L("index.html")}"${p === "index.html" ? ' aria-current="page"' : ""}>Home</a>`;
   let top = `<div class="wrap topbar">\n  <a class="brand" href="${L("index.html")}">A363TG · Popular Science Communication</a>\n  <nav class="mainnav" aria-label="Course steps">${home}${items}${aux}</nav>\n</div>`;
   let sub = "";
@@ -117,8 +117,8 @@ function eyebrow(p) {
   if (!loc) return null;
   const m = loc.mod;
   if (m === HELP) return loc.parent ? "Help · Tools" : "Help";
-  const s = stepOf(m.step);
-  return m.title === s.title ? `Step ${s.num} · ${s.title}` : `Step ${s.num} · ${s.title} · ${m.title}`;
+  const s = stepOf(m.step), pg = m.pages.find(q => q.path === p), w = pg && pg.when ? " · When you need it" : "";
+  return (m.title === s.title ? `Step ${s.num} · ${s.title}` : `Step ${s.num} · ${s.title} · ${m.title}`) + w;
 }
 function pager(p, up) {
   const L = x => up + x;
@@ -134,7 +134,7 @@ function pager(p, up) {
 }
 function pageList(m, up) {
   const L = x => up + x;
-  return `<ul class="modlist">\n` + m.pages.map((q, k) => `        <li class="modrow"><a class="mname" href="${L(q.path)}">${k + 1}. ${esc(q.label)}</a><span class="muted">${esc(q.desc)}</span></li>`).join("\n") + `\n      </ul>`;
+  return `<ul class="modlist">\n` + m.pages.map((q, k) => `        <li class="modrow"><a class="mname" href="${L(q.path)}">${k + 1}. ${esc(q.label)}</a><span class="muted">${esc(q.desc)}${q.when ? ' <span class="when">When you need it</span>' : ""}</span></li>`).join("\n") + `\n      </ul>` + (m.pages.some(q => q.when) ? `\n      <p class="muted">Pages marked "When you need it" are for looking things up. All other pages are the core of the course.</p>` : "");
 }
 function moduleCards(stepNum, up) {
   const L = x => up + x;
@@ -161,38 +161,66 @@ function homeSteps() {
         </div>
       </section>`;
   }).join("\n      ");
-  return `<div class="steps">\n      ${sec}\n      </div>\n      <p class="helpline"><strong>Help, any time:</strong> <a href="${HELP.hub}">FAQ and I am stuck, resources, tools and glossary</a>.</p>`;
+  return `<div class="steps">\n      ${sec}\n      </div>\n      <p class="helpline"><strong>Help, any time:</strong> <a href="${HELP.hub}">questions and answers, links, and search</a>.</p>`;
 }
-function stub(from, to) {
-  const up = "../".repeat(from.split("/").length - 1);
+/* <title>: page | module (or step) | course, so browser tabs and bookmarks make sense */
+function pageTitle(p) {
+  const C = "A363TG Popular Science Communication";
+  if (p === "index.html") return "Home | " + C + " for Engineers";
+  const sp = stepPage[p]; if (sp) return `Step ${sp.num}: ${sp.title} | ${C}`;
+  const loc = locate(p); if (!loc) return `${h1(p)} | ${C}`;
+  const m = loc.mod, s = m.step ? stepOf(m.step) : null;
+  const ctx = m === HELP ? "Help" : (isStep3Hub(m) ? `Step ${s.num}: ${s.title}` : m.title);
+  if (loc.parent) return `${h1(p)} | ${label[loc.parent]} | ${C}`;
+  if (p === m.hub) return m === HELP ? `Help | ${C}` : isStep3Hub(m) ? `${ctx} | ${C}` : `${h1(p)} | Step ${s.num}: ${s.title} | ${C}`;
+  return `${h1(p)} | ${ctx} | ${C}`;
+}
+/* GitHub Pages shows 404.html for every address that does not exist. It sends old addresses (modules.json "redirects") to the right page. */
+function notFound() {
+  const C = "A363TG Popular Science Communication";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page moved | A363TG</title>
-<meta http-equiv="refresh" content="0; url=${up}${to}">
-<link rel="canonical" href="${up}${to}">
-<link rel="stylesheet" href="${up}css/style.css">
+<title>Page not found | ${C}</title>
+<style>body{font:18px/1.6 Arial,Helvetica,sans-serif;color:#152938;background:#FEFCF6;max-width:640px;margin:12vh auto;padding:0 20px}h1{font-family:Georgia,serif}a{color:#476D88}</style>
 </head>
 <body>
-<main id="main" class="moved"><p>This page has moved. <a href="${up}${to}">Go to the new page: ${esc(label[to] || to)}</a>.</p></main>
+<main><h1>This page does not exist</h1><p>It may have moved. <a id="home" href="/">Go to the start page of the course</a>.</p></main>
+<script>
+(function () {
+  var MOVED = ${JSON.stringify(REDIR)};
+  var p = location.pathname.replace(/index\\.html$/, ""), seg = p.split("/")[1];
+  document.getElementById("home").href = /github\\.io$/.test(location.hostname) && seg ? "/" + seg + "/" : "/";
+  Object.keys(MOVED).sort(function (a, b) { return b.length - a.length; }).some(function (old) {
+    var o = "/" + old; if (p.slice(-o.length) !== o) return false;
+    location.replace(p.slice(0, p.length - old.length) + MOVED[old]); return true;
+  });
+})();
+</script>
 </body>
 </html>
-`;
+`.replace(/\\\\/g, "\\");
 }
+/* cache busting: ?v=<hash of the file> on the stylesheet and scripts, so browsers and GitHub Pages never serve an old copy after a change */
+const crypto = require("crypto");
+const ver = p => crypto.createHash("md5").update(fs.readFileSync(path.join(root, p))).digest("hex").slice(0, 8);
+const VERS = { "css/style.css": ver("css/style.css"), "js/main.js": ver("js/main.js"), "js/tools.js": ver("js/tools.js"), "js/exercises.js": ver("js/exercises.js"), "data/exercises.js": ver("data/exercises.js"), "js/search.js": ver("js/search.js") };
+function bust(s) { Object.entries(VERS).forEach(([f, v]) => { s = s.replace(new RegExp(`((?:href|src)="(?:\\.\\./)*${f.replace(/[.]/g, "\\.")})(?:\\?v=[0-9a-f]*)?"`, "g"), `$1?v=${v}"`); }); return s; }
 const block = (s, name, html) => s.replace(new RegExp(`<!--nav:${name}-->[\\s\\S]*?<!--/nav:${name}-->`), `<!--nav:${name}-->${html}<!--/nav:${name}-->`);
 
 /* ---------- run ---------- */
-let changed = 0, stubs = 0;
-Object.entries(REDIR).forEach(([from, to]) => { const s = stub(from, to); if (!exists(from) || read(from) !== s) { fs.mkdirSync(path.dirname(path.join(root, from)), { recursive: true }); fs.writeFileSync(path.join(root, from), s); stubs++; } });
+let changed = 0;
+fs.writeFileSync(path.join(root, "404.html"), notFound());
 const missing = Object.keys(info).filter(p => !exists(p)); if (missing.length) console.log("MISSING pages listed in modules.json: " + missing.join(", "));
 walk(root).forEach(f => {
-  const p = rel(f); if (REDIR[p]) return;
+  const p = rel(f);
   const up = "../".repeat(p.split("/").length - 1);
   let s = read(p); const o = s;
   if (!locate(p) && !stepPage[p] && p !== "index.html") console.log("NOTE not in the structure: " + p);
   s = s.replace(/<header class="site-top">[\s\S]*?<\/header>/, header(p, up));
+  s = s.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(pageTitle(p)).replace(/&quot;/g, '"')}</title>`);
   if (p !== "index.html") {
     const e = eyebrow(p); if (e) s = s.replace(/<div class="eyebrow">[\s\S]*?<\/div>/, `<div class="eyebrow">${esc(e)}</div>`);
     s = s.replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, crumbs(p, up));
@@ -203,6 +231,21 @@ walk(root).forEach(f => {
   if (loc && loc.i === 0 && !loc.parent) s = block(s, "pages", pageList(loc.mod, up));
   if (stepPage[p]) s = block(s, "modules", moduleCards(stepPage[p].num, up));
   if (p === "index.html") s = block(s, "home", homeSteps());
+  s = bust(s);
   if (s !== o) { fs.writeFileSync(f, s); changed++; }
 });
-console.log(`navigation rebuilt on ${changed} pages; ${stubs} redirect page(s) written`);
+/* the settings page is not part of the navigation, but gets the same cache busting */
+{ const sp = "settings/index.html"; if (exists(sp)) { const o = read(sp), s = bust(o); if (s !== o) { fs.writeFileSync(path.join(root, sp), s); changed++; } } }
+console.log(`navigation rebuilt on ${changed} pages`);
+
+/* ---------- search index: data/search.js (used by search/index.html) ---------- */
+{
+  const clean = s => s.replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<nav[\s\S]*?<\/nav>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
+  const idx = walk(root).map(rel).filter(p => p !== "search/index.html" && !/http-equiv="refresh"/.test(read(p))).map(p => {
+    const main = (/<main[\s\S]*?<\/main>/.exec(read(p)) || [""])[0], loc = locate(p);
+    const heads = (main.match(/<h[23][^>]*>[\s\S]*?<\/h[23]>/g) || []).map(clean).join(" | ");
+    const body = clean(main.replace(/<div class="hero">[\s\S]*?<h1/, "<h1"));
+    return { t: h1(p), u: p, m: p === "index.html" ? "" : loc ? (loc.mod.step ? `Step ${loc.mod.step} · ` : "") + loc.mod.title : "", h: heads, x: body };
+  });
+  fs.writeFileSync(path.join(root, "data/search.js"), "/* Built by scripts/build-nav.js. Do not edit. */\nwindow.SEARCH_INDEX = " + JSON.stringify(idx) + ";\n");
+}

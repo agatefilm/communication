@@ -644,3 +644,139 @@ ol.flow li{margin-bottom:8px}
 /* "Open the ... assignment in Canvas" under the submission table: space above, always dark blue (also before the Canvas link is filled in) */
 .ctas.assigncta{margin-top:22px}
 .ctas.assigncta a,.ctas.assigncta a.pending{background:var(--norrsken);opacity:1}
+/* embedded players: full width and always 16:9 (the iframe's height attribute would otherwise win) */
+.ytfacade iframe,.video-slot iframe,#embedpreview iframe{width:100%;height:auto;aspect-ratio:16/9}
+
+/* ===== Review 2026-12-21: scrollable tables, illustrations, example rows, tools ===== */
+.tablewrap{overflow-x:auto;margin:0 0 18px;-webkit-overflow-scrolling:touch}
+.tablewrap table{margin:0}
+.notebox h2.nb,.panel .notebox h2.nb{margin:0 0 7px;padding:0;border:0;font-size:1.05rem}
+.hero .lead a{color:var(--morgonsol)}
+.ytfacade:not(.loaded) .ytlinks a{color:var(--morgonsol)}
+figure.fig{margin:0;border:1px solid var(--kant);border-radius:12px;background:#fff;padding:14px;text-align:center}
+figure.fig img{width:100%;height:auto;display:block;margin:0 auto}
+figure.fig figcaption{margin-top:10px;font-size:.92rem;line-height:1.45;text-align:left}
+.panel>figure.fig,.notebox figure.fig{margin:18px 0}
+figure.fig.mid img{max-width:500px}
+figure.fig.small{max-width:300px;margin-left:auto;margin-right:auto}
+.figgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.figgrid figure.fig img{max-width:400px}
+.figgrid.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.sidefig{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:center}
+.sidefig ol{margin:0;padding-left:24px}.sidefig ol li{margin-bottom:12px}
+table.data td img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
+table.story td img{margin-bottom:6px;min-width:150px}
+ol.flowrow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:18px 0;padding:0}
+ol.flowrow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+ol.flowrow.video{grid-template-columns:1fr 3fr 1fr}
+ol.flowrow li{position:relative;border:1px solid var(--kant);border-top:6px solid var(--blamussla);border-radius:10px;background:#fff;padding:12px 14px;margin:0}
+ol.flowrow li strong{display:block;margin-bottom:4px}
+ol.flowrow li span{display:block;font-size:.92rem}
+ol.flowrow li em{display:block;margin-top:6px;font-size:.9rem}
+ol.flowrow li.hl,ol.flowrow.video li:first-child{border-top-color:var(--brons);background:var(--honung-bakgrund)}
+ol.flowrow li:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-weight:bold;color:var(--brons)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 18px}
+.swatches div{border:1px solid var(--kant);border-radius:10px;padding:18px 16px}
+.swatches strong{display:block;font-size:1.15rem}.swatches span{font-size:.92rem}
+.tool .result:empty{display:none}
+.tool textarea.short{min-height:0}
+.tool .qlabel{font-weight:bold;margin:18px 0 6px}
+.tool .qrow{display:flex;flex-wrap:wrap;gap:8px}
+.tool .qopt{width:auto;margin:0}
+.tool input[type=file],.tool input[type=range]{max-width:100%}
+.tool input[type=range]{width:min(100%,360px)}
+.sqframe{overflow:hidden;max-width:380px;border:1px solid var(--kant);border-radius:8px;margin:12px 0;background:#fff}
+.sqframe img{display:block;width:100%;height:auto}
+.btn:disabled{opacity:.5;cursor:default}
+@media (max-width:760px){
+  .sidefig{grid-template-columns:1fr}
+  ol.flowrow,ol.flowrow.four,ol.flowrow.video{grid-template-columns:1fr}
+  ol.flowrow li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}
+}
+.panel ol>li>ul{margin:4px 0 6px}.panel ol>li:has(>ul){margin-bottom:14px}
+@media (max-width:760px){table.story td img{min-width:0;width:130px}table.data.story{min-width:0}}
+
+/* arrows between step cards and example rows: a small round badge with a chevron (replaces the text arrows) */
+.stepcard:not(:last-child)::after,ol.flowrow li:not(:last-child)::after{content:"";box-sizing:border-box;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--kant);box-shadow:0 2px 6px rgba(21,41,56,.18);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23152938' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat}
+.stepcard:not(:last-child)::after{right:-29px;top:34px}
+ol.flowrow li:not(:last-child)::after{width:26px;height:26px;background-size:16px;right:-27px}
+@media (max-width:900px){
+  .steps{gap:32px}
+  .stepcard:not(:last-child)::after{right:auto;top:auto;left:50%;bottom:-34px;transform:translateX(-50%) rotate(90deg)}
+}
+@media (max-width:760px){
+  ol.flowrow li:not(:last-child)::after{right:auto;top:auto;left:50%;bottom:-27px;transform:translateX(-50%) rotate(90deg)}
+}
+
+/* ===== Pedagogical review 2026-12-22 ===== */
+.panel.donow{border-top:7px solid var(--brons);background:#fff}
+.donow .mins{float:right;font:normal .85rem Arial,Helvetica,sans-serif;color:var(--dampad);padding-top:.5em}
+.donow .have{background:var(--ok-bakgrund);border-radius:10px;padding:12px 16px;margin:14px 0 4px}
+.donow ol li{margin-bottom:6px}
+.when{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--honung-bakgrund);color:var(--norrsken);font-size:.78rem;white-space:nowrap}
+
+/* ===== Judge two versions 2026-12-23 ===== */
+.mini{border:1px solid var(--kant);border-top:7px solid var(--blamussla);border-radius:12px;background:#fff;padding:14px 18px 6px}
+.mini .ver{margin:0 0 4px;font:bold .85rem Arial,Helvetica,sans-serif;color:var(--dampad)}
+.mini h3{margin:0 0 12px;font-size:1.35rem;line-height:1.25}
+.mini img{width:100%;height:auto;display:block;border-radius:8px}
+details .tablewrap{margin-top:12px}
+.tablewrap{position:relative} /* keeps hidden table labels inside the scroll area on small screens */
+
+/* ===== Interactive exercises (js/exercises.js) ===== */
+.ex{border-top:7px solid var(--mint)}
+.ex>h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:1.3rem}
+.ex>h3 .mins{font:normal .85rem var(--typsnitt-brod);color:var(--dampad)}
+.excard{border-top:1px solid var(--kant);padding:14px 0 12px}
+.exq{margin:0 0 8px;font-weight:bold}
+.exfb:empty,.exmid:empty{display:none}
+.exfb{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--bg);border-left:6px solid var(--kant)}
+.exfb p{margin:0 0 8px}.exfb p:last-child{margin:0}
+.exfb.ok{background:var(--ok-bakgrund);border-left-color:var(--kontroll)}
+.exfb.no{background:var(--fel-bakgrund);border-left-color:var(--risk)}
+.exmid{margin:14px 0;padding:12px 16px;border-radius:10px;background:var(--honung-bakgrund);font-weight:bold}
+.extest{margin:4px 0 14px;font-style:italic}
+.exzones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.exfig{position:sticky;top:120px;border:1px solid var(--kant)}
+.exfig img{display:block;width:100%;height:auto}
+.exzone{position:absolute;border:2px solid transparent;background:transparent;border-radius:6px;cursor:pointer;padding:0}
+.exzone span{position:absolute;right:-6px;top:-8px;width:26px;height:26px;border-radius:50%;background:var(--norrsken);color:#fff;font:bold 14px/26px var(--typsnitt-brod);text-align:center}
+.exzone.on,.exzone:hover{border-color:var(--hostlov);background:rgba(207,130,85,.12)}
+.exzone.on span{background:#8a4a22}.exzone.done span{background:var(--kontroll)}
+.exslab{font-weight:bold;display:block;margin:18px 0 8px}
+.ex input[type=range]{width:100%;accent-color:var(--blamussla)}
+.exchart{display:block;width:100%;max-width:460px;margin:12px auto 0}
+.excut{list-style:none;padding:0;margin:12px 0}
+.excut li{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--kant)}
+.excut input{width:20px;height:20px;margin-top:3px;flex:none}
+.tool .excut label{font-weight:normal;margin:0;font-size:1rem}
+.excut input:not(:checked)+label{text-decoration:line-through;color:var(--dampad)}
+.exmeter{font-weight:bold;padding:8px 14px;border-radius:99px;display:inline-block;margin:4px 14px 12px 0}
+.exmeter.ok{background:var(--ok-bakgrund);color:var(--kontroll)}.exmeter.no{background:var(--fel-bakgrund);color:var(--risk)}
+@media(max-width:760px){.exzones{grid-template-columns:1fr}.exfig{position:relative;top:0}}
+
+/* ===== Search and example page ===== */
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchrow input{font:inherit;font-size:1.1rem;flex:1 1 240px;padding:12px 14px;border:2px solid var(--kant);border-radius:10px;background:#fff;color:var(--norrsken)}
+#searchform label{display:block;font-weight:bold;margin-bottom:6px}
+.searchresults{padding-left:22px}.searchresults li{margin:0 0 16px}.searchresults a{font-weight:bold;margin-right:10px}.searchresults p{margin:4px 0 0}
+mark{background:var(--morgonsol);color:inherit;padding:0 2px;border-radius:3px}
+video{display:block;width:100%;height:auto;border-radius:10px;background:var(--norrsken)}
+.fig a img{display:block;width:100%;height:auto;border:1px solid var(--kant)}
+[id="plan"],[id="reflection"],[id="draft"],[id="feedback"],[id="final"],[id="video"]{scroll-margin-top:130px}
+.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+
+.slidepair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start;margin:0 0 22px;padding-top:18px;border-top:1px solid var(--kant)}
+.slidepair img{width:100%;height:auto;border:1px solid var(--kant);border-radius:8px}.slidepair p:first-child{margin-top:0}
+@media(max-width:760px){.slidepair{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- Elin: the example that follows the student through the course ---------- */
+.elin{position:relative;background:#fff;border:1px solid var(--mint);border-left:8px solid var(--mint);border-radius:0 14px 14px 0;padding:18px 22px;margin:22px 0}
+.elin>.who{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-family:var(--typsnitt-rubrik);font-size:1.15rem;font-weight:700}
+.elin>.who:before{content:"E";flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--norrsken);display:grid;place-items:center;font-size:1.05rem}
+.elin>:last-child{margin-bottom:0}
+.watchfor{margin:12px 0 0}
+p.have{background:var(--ok-bakgrund);border-radius:10px;padding:12px 16px;margin:14px 0 4px}
+@media(max-width:700px){.elin{padding:14px 16px}}
+table.data.two{min-width:0}
+table.data tbody th a{color:#fff}
