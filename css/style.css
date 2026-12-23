@@ -657,7 +657,7 @@ figure.fig{margin:0;border:1px solid var(--kant);border-radius:12px;background:#
 figure.fig img{width:100%;height:auto;display:block;margin:0 auto}
 figure.fig figcaption{margin-top:10px;font-size:.92rem;line-height:1.45;text-align:left}
 .panel>figure.fig,.notebox figure.fig{margin:18px 0}
-figure.fig.mid img{max-width:500px}
+figure.fig.mid img{max-width:660px}
 figure.fig.small{max-width:300px;margin-left:auto;margin-right:auto}
 .figgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
 .figgrid figure.fig img{max-width:400px}
@@ -780,3 +780,6 @@ p.have{background:var(--ok-bakgrund);border-radius:10px;padding:12px 16px;margin
 @media(max-width:700px){.elin{padding:14px 16px}}
 table.data.two{min-width:0}
 table.data tbody th a{color:#fff}
+@media(max-width:760px){figure.fig.mid{padding:6px}figure.fig.mid figcaption{padding:0 6px 4px}}
+.card>img[src*="layout-"]{display:block;width:100%;max-width:250px;height:auto;margin:12px auto 14px}
+.mini img{height:auto}
