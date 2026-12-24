@@ -206,7 +206,17 @@ function notFound() {
 /* cache busting: ?v=<hash of the file> on the stylesheet and scripts, so browsers and GitHub Pages never serve an old copy after a change */
 const crypto = require("crypto");
 const ver = p => crypto.createHash("md5").update(fs.readFileSync(path.join(root, p))).digest("hex").slice(0, 8);
-const VERS = { "css/style.css": ver("css/style.css"), "js/main.js": ver("js/main.js"), "js/tools.js": ver("js/tools.js"), "js/exercises.js": ver("js/exercises.js"), "data/exercises.js": ver("data/exercises.js"), "js/search.js": ver("js/search.js") };
+const VERS = { "css/style.css": ver("css/style.css"), "js/main.js": ver("js/main.js"), "js/tools.js": ver("js/tools.js"), "js/exercises.js": ver("js/exercises.js"), "data/exercises.js": ver("data/exercises.js"), "js/search.js": ver("js/search.js"), "config.js": ver("config.js") };
+/* Canvas and KronoX links, course name and term are written into the pages from config.js, so they are right even before (or without) the script. main.js sets the same values when the page opens. */
+global.window = global.window || {}; require(path.join(root, "config.js")); const COURSE = window.COURSE;
+function fromConfig(s) {
+  s = s.replace(/<a\b[^>]*\bdata-(?:canvas="([^"]+)"|kronox)[^>]*>/g, (m, key) => {
+    const u = key ? COURSE.canvas[key] || COURSE.canvas.courseUrl : COURSE.kronox;
+    if (!/^https:\/\//.test(u || "")) return m;
+    return m.replace(/\s(?:href|target|rel)="[^"]*"/g, "").replace(/^<a/, () => `<a href="${u.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer"`);
+  });
+  return s.replace(/(<span\b[^>]*\bdata-kurs="([^"]+)"[^>]*>)[^<]*/g, (m, tag, k) => { const v = (COURSE.kurs || {})[k] !== undefined ? COURSE.kurs[k] : COURSE[k]; return v ? tag + v : m; });
+}
 function bust(s) { Object.entries(VERS).forEach(([f, v]) => { s = s.replace(new RegExp(`((?:href|src)="(?:\\.\\./)*${f.replace(/[.]/g, "\\.")})(?:\\?v=[0-9a-f]*)?"`, "g"), `$1?v=${v}"`); }); return s; }
 const block = (s, name, html) => s.replace(new RegExp(`<!--nav:${name}-->[\\s\\S]*?<!--/nav:${name}-->`), `<!--nav:${name}-->${html}<!--/nav:${name}-->`);
 
@@ -231,7 +241,7 @@ walk(root).forEach(f => {
   if (loc && loc.i === 0 && !loc.parent) s = block(s, "pages", pageList(loc.mod, up));
   if (stepPage[p]) s = block(s, "modules", moduleCards(stepPage[p].num, up));
   if (p === "index.html") s = block(s, "home", homeSteps());
-  s = bust(s);
+  s = bust(fromConfig(s));
   if (s !== o) { fs.writeFileSync(f, s); changed++; }
 });
 /* the settings page is not part of the navigation, but gets the same cache busting */

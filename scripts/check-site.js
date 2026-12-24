@@ -32,6 +32,10 @@ keys.forEach(k => { if (!used[k]) note("Canvas key '" + k + "' is not used by an
 const emptyKeys = [...keys].filter(k => !C.canvas[k]);
 if (emptyKeys.length) note("Empty Canvas links (" + emptyKeys.length + "): " + emptyKeys.join(", "));
 
+/* the links written into the pages by build-nav.js must be the ones in config.js */
+{ const old = new Set(); html.forEach(f => { if (rel(f).startsWith("settings/")) return; const s = fs.readFileSync(f, "utf8"); (s.match(/<a\b[^>]*\bdata-(?:canvas="[^"]+"|kronox)[^>]*>/g) || []).forEach(m => { const k = (m.match(/data-canvas="([^"]+)"/) || [])[1], u = (k ? C.canvas[k] || C.canvas.courseUrl : C.kronox) || "#"; if ((m.match(/href="([^"]*)"/) || [])[1] !== u.replace(/&/g, "&amp;")) old.add(rel(f)); }); });
+  if (old.size) note("links in the pages are older than config.js, run node scripts/build-nav.js (" + old.size + " pages)"); }
+
 const steps = C.terms[C.activeTerm].steps;
 const day = d => new Date(d.slice(0, 10) + "T12:00:00Z");
 const wd = d => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day(d).getUTCDay()];

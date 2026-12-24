@@ -105,35 +105,35 @@ window.COURSE = {
           "label": "Supervision session",
           "when": "2026-11-27",
           "kind": "event",
-          "ritical": true
+          "critical": true
         },
         "draftPost": {
           "label": "Post your draft in the forum",
           "when": "2027-01-03",
-           "kind": "deadline",
+          "kind": "deadline",
           "critical": true,
-           "recommendedBefore": "2026-12-30",
-           "note": "Do not wait until Sunday."
+          "recommendedBefore": "2026-12-30",
+          "note": "Do not wait until Sunday."
         },
         "oral": {
           "label": "Oral presentation of your draft",
-           "when": "2027-01-04",
-           "kind": "event",
-           "critical": true
+          "when": "2027-01-04",
+          "kind": "event",
+          "critical": true
         },
         "finalDue": {
           "label": "Final submission: poster or video + reflection",
-           "when": "2027-01-08T16:00",
-           "kind": "deadline",
-           "critical": true,
-           "where": "canvas.posterAssignment / canvas.videoAssignment"
+          "when": "2027-01-08T16:00",
+          "kind": "deadline",
+          "critical": true,
+          "where": "canvas.posterAssignment / canvas.videoAssignment"
         },
         "commentsDue": {
           "label": "Peer comments in the forum",
-           "when": "2027-01-10",
-           "kind": "deadline",
+          "when": "2027-01-10",
+          "kind": "deadline",
           "critical": true,
-           "recommendedBefore": "2027-01-08"
+          "recommendedBefore": "2027-01-08"
         }
       }
     },
@@ -144,14 +144,14 @@ window.COURSE = {
         "preReflection": {
           "label": "Pre-Supervision Reflection",
           "when": "2027-04-22T16:00",
-           "kind": "deadline",
-           "critical": true,
-           "where": "canvas.preReflection"
+          "kind": "deadline",
+          "critical": true,
+          "where": "canvas.preReflection"
         },
         "supervision": {
           "label": "Supervision session",
           "when": "2027-04-27",
-           "kind": "event",
+          "kind": "event",
           "critical": true
         },
         "draftPost": {
@@ -162,28 +162,27 @@ window.COURSE = {
         },
         "oral": {
           "label": "Oral presentation of your draft",
-           "when": "2027-05-18",
-           "kind": "event",
+          "when": "2027-05-18",
+          "kind": "event",
           "critical": true
         },
         "finalDue": {
           "label": "Final submission: poster or video + reflection",
           "when": "2027-05-27T16:00",
-           "kind": "deadline",
+          "kind": "deadline",
           "critical": true,
           "where": "canvas.posterAssignment / canvas.videoAssignment"
         },
         "commentsDue": {
-           "label": "Peer comments in the forum",
-            "when": "2027-06-03T16:00",
-           "kind": "deadline",
-          "critical": true,
-           "recommendedBefore": "2027-05-27"
+          "label": "Peer comments in the forum",
+          "when": "2027-06-03T16:00",
+          "kind": "deadline",
+          "critical": true
         },
         "exit": {
           "label": "EXIT, the student exhibition (posters)",
           "when": "2027-06-04",
-           "kind": "event",
+          "kind": "event",
           "critical": false
         }
       }
@@ -205,13 +204,13 @@ window.COURSE = {
       "title": "Film 1: Who is it for?",
       "page": "start/index.html",
       "recordingUrl": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&entry_id=0_3fwyhobx&config%5Bprovider%5D=%7B%22widgetId%22%3A%220_ynbgxiz4%22%7D&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
-      "watchUrl": "https://play.hb.se/media/Film+1%3A+Who+kis+it+for0/_3fwyhobx"
+      "watchUrl": "https://play.hb.se/media/Film+1%3A+Who+is+it+for/0_3fwyhobx"
     },
     "film2": {
       "title": "Film 2: What should they remember?",
       "page": "foundation/message/index.html",
       "recordingUrl": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&entry_id=0_wo87a748&config%5Bprovider%5D=%7B%22widgetId%22%3A%220_1csacyxx%22%7D&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
-      "watchUrl": "https://play.hb.se/media/Film+2%3A+What+should+they+remember?0_wo87a748"
+      "watchUrl": "https://play.hb.se/media/Film+2%3A+What+should+they+remember/0_wo87a748"
     },
     "film3": {
       "title": "Film 3: Poster or video?",
@@ -228,4 +227,52 @@ window.COURSE = {
   },
   "videos": {
     "F1": {
-      "id": "EMbZ72cCAzI°(€€€€€€‰Ñ¥Ñ±”ˆè€‰!½ÜÑ¼•áÁ±…¥¸Í½µ•Ñ¡¥¹œ½µÁ±¥…Ñ•ˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰Qµˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€ˆˆ(€€€ô°(€€€€‰Èèì(€€€€€€‰¥ˆè€‰±œĞá	¤å‘ÔĞˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰Q¡”Í¥•¹”‰•¡¥¹‘É…µ…Ñ¥…±±ä‰•ÑÑ•È½¹Ù•ÉÍ…Ñ¥½¹Ìˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰¡…É±•ÌÕ¡¥œˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€‰…‰½ÕĞ€ÄÈµ¥¸ˆ(€€€ô°(€€€€‰Ìˆèì(€€€€€€‰¥ˆè€‰¡Y¥µYéÑÙÜˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰Q¡”	•ÍĞMÑ…ÑÌe½ÔÙ”Ù•ÈM••¸ˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰!…¹ÌI½Í±¥¹œˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€‰…‰½ÕĞ€ÈÀµ¥¸ˆ(€€€ô°(€€€€‰Ğˆèì(€€€€€€‰¥ˆè€‰˜ØÙi-]é}Í˜Àˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰Q…±¬9•É‘äÑ¼5”ˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰5•±¥ÍÍ„5…ÉÍ¡…±°ˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€‰…‰½ÕĞ€Ôµ¥¸ˆ(€€€ô°(€€€€‰Ôˆèì(€€€€€€‰¥ˆè€‰½QÙI±‰%=5éœˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰Q¡”ÉĞ½˜½µµÕ¹¥…Ñ¥¹œM¥•¹”ˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰	•Ñ 5…±½Üˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€‰…‰½ÕĞ€ÄÄµ¥¸ˆ(€€€ô°(€€€€‰@Äˆèì(€€€€€€‰¥ˆè€‰Me¬ÈåÑ¹áQÌˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰!½ÜÑ¼É•…Ñ”„‰•ÑÑ•ÈÉ•Í•…É Á½ÍÑ•È¥¸±•ÍÌÑ¥µ”ˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰5¥­”5½ÉÉ¥Í½¸ˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€ˆˆ(€€€ô°(€€€€‰XÄˆèì(€€€€€€‰¥ˆè€‰Àåi åAÍ=$ˆ°(€€€€€€‰Ñ¥Ñ±”ˆè€‰!½ÜÑ¼•‘¥ĞÙ¥‘•½Ìİ¥Ñ ±¥Á¡…µÀÙ¥‘•¼•‘¥Ñ½Èˆ°(€€€€€€‰ÍÁ•…­•Èˆè€‰5¥É½Í½™Ğ±¥Á¡…µÀˆ°(€€€€€€‰‘ÕÉ…Ñ¥½¸ˆè€ˆˆ(€€€ô(€ô°(€€‰™±…Ìˆèì(€€€€‰Í¡½İ¥É•åi½¹•Q…‰±”ˆèÑÉÕ”°(€€€€‰Í…Ù•AÉ½É•ÍÌˆè™…±Í”°(€€€€‰±•ÑÕÉ•±¥­Q½1½…ˆèÑÉÕ”(€ô°(€€‰Í¥Ñ•UÉ°ˆè€ˆˆ)ôì(
+      "id": "EMbZ72cCAzI",
+      "title": "How to explain something complicated",
+      "speaker": "TED-Ed",
+      "duration": ""
+    },
+    "F2": {
+      "id": "lg48Bi9DA54",
+      "title": "The science behind dramatically better conversations",
+      "speaker": "Charles Duhigg",
+      "duration": "about 12 min"
+    },
+    "F3": {
+      "id": "hVimVzgtD6w",
+      "title": "The Best Stats You've Ever Seen",
+      "speaker": "Hans Rosling",
+      "duration": "about 20 min"
+    },
+    "F4": {
+      "id": "y66YKWz_sf0",
+      "title": "Talk Nerdy to Me",
+      "speaker": "Melissa Marshall",
+      "duration": "about 5 min"
+    },
+    "F5": {
+      "id": "oTvRlbIOMzg",
+      "title": "The Art of Communicating Science",
+      "speaker": "Beth Malow",
+      "duration": "about 11 min"
+    },
+    "P1": {
+      "id": "SYk29tnxASs",
+      "title": "How to create a better research poster in less time",
+      "speaker": "Mike Morrison",
+      "duration": ""
+    },
+    "V1": {
+      "id": "gp9ZH9PsgOI",
+      "title": "How to edit videos with Clipchamp video editor",
+      "speaker": "Microsoft Clipchamp",
+      "duration": ""
+    }
+  },
+  "flags": {
+    "showAiGreyZoneTable": true,
+    "saveProgress": false,
+    "lectureClickToLoad": true
+  },
+  "siteUrl": ""
+};

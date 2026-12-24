@@ -98,13 +98,13 @@
     }
   }
 
-  /* Time and place from config.js (supervision, oralPresentation). An empty config keeps the text "will be published" */
+  /* Time and place from config.js (supervision, oralPresentation). They are added above the sentence about KronoX */
   function fillInfo() {
     var els = document.querySelectorAll("[data-info]");
     for (var i = 0; i < els.length; i++) {
       var o = C[els[i].getAttribute("data-info")] || {}, t = [];
       if (o.time) t.push("Time: " + o.time); if (o.place) t.push("Place: " + o.place); if (o.mode) t.push("Form: " + o.mode); if (o.minutes) t.push("Minutes per student: " + o.minutes);
-      if (t.length) { els[i].querySelector("p").textContent = t.join(". ") + "."; els[i].removeAttribute("data-pending"); }
+      if (t.length) { var q = document.createElement("p"); q.textContent = t.join(". ") + "."; els[i].insertBefore(q, els[i].querySelector("p")); }
     }
     var pr = document.querySelectorAll("[data-preliminary]");
     for (var j = 0; j < pr.length; j++) pr[j].hidden = !(TERM && TERM.preliminary);

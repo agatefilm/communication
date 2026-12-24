@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Inställningar för kursansvarig | A363TG Popular Science Communication</title>
 <link rel="stylesheet" href="../css/style.css?v=2a2d481d">
-<script src="../config.js"></script>
+<script src="../config.js?v=5ef5b2de"></script>
 <style>
 .fld{display:block;margin:0 0 14px}
 .fld>span{display:block;font-weight:bold;margin-bottom:4px}
@@ -79,14 +79,14 @@ fieldset{min-width:0}
 
 <div class="panel" id="p_term">
   <h2>3. Kursomgång och datum</h2>
-  <p class="hint">Varje kursomgång (till exempel HT2026, HT2027) har egna datum. Sajten visar alltid den <strong>aktiva</strong> kursomgången. Du kan förbereda nästa års datum i förväg och byta aktiv omgång när det är dags.</p>
+  <p class="hint">Varje kursomgång (till exempel VT2027, HT2027) har egna datum. Sajten visar alltid den <strong>aktiva</strong> kursomgången. Du kan förbereda nästa omgångs datum i förväg och byta aktiv omgång när det är dags.</p>
   <div class="row">
     <label class="fld"><span>Aktiv kursomgång (det studenterna ser)</span><select id="f_active"></select></label>
     <label class="fld"><span>Visa och ändra datum för</span><select id="f_editterm"></select></label>
   </div>
   <div class="newterm">
     <strong>Skapa en ny kursomgång</strong>
-    <p class="hint">Kopierar alla steg från omgången du visar nu. Datumen kan flyttas 52 veckor framåt, så att de hamnar på samma veckodag. Kontrollera dem sedan mot Canvas och KronoX.</p>
+    <p class="hint">Kopierar alla steg från omgången du visar nu. Utgå från en vår när du gör en ny vår, och från en höst när du gör en ny höst: visar du HT2026 föreslås HT2027. Datumen kan flyttas 52 veckor framåt, så att de hamnar på samma veckodag. Kontrollera dem sedan mot Canvas och KronoX.</p>
     <div class="row">
       <label class="fld"><span>Kod</span><input type="text" id="nt_key" placeholder="HT2027"></label>
       <label class="fld"><span>Namn (visas i rubriker)</span><input type="text" id="nt_label" placeholder="Autumn 2027"></label>
@@ -229,7 +229,7 @@ fieldset{min-width:0}
     });
   }
   $("f_active").addEventListener("change", function(){ cfg.activeTerm = this.value; refresh(); });
-  $("f_editterm").addEventListener("change", function(){ editTerm = this.value; renderDates(); refresh(); });
+  $("f_editterm").addEventListener("change", function(){ editTerm = this.value; suggest(); renderDates(); refresh(); });
   $("f_prel").addEventListener("change", function(){ cfg.terms[editTerm].preliminary = this.checked; refresh(); });
   $("f_termlabel").addEventListener("input", function(){ cfg.terms[editTerm].label = this.value; fillTermSelects(); refresh(); });
 
@@ -299,10 +299,11 @@ fieldset{min-width:0}
   });
 
   /* new term */
-  (function suggest(){
+  function suggest(){
     var m = /^([A-Za-z]+)(\d{4})$/.exec(editTerm || "");
     if (m){ var y = +m[2] + 1; $("nt_key").value = m[1] + y; $("nt_label").value = (/^HT/i.test(m[1]) ? "Autumn " : /^VT/i.test(m[1]) ? "Spring " : "") + y; }
-  })();
+  }
+  suggest();
   function addDays(d, n){ var x = dayOf(d); x = new Date(x.getTime() + n*864e5); return x.toISOString().slice(0,10); }
   $("nt_create").addEventListener("click", function(){
     var key = $("nt_key").value.trim(), msg = $("nt_msg");
