@@ -95,7 +95,8 @@ fieldset{min-width:0}
     <label class="fld"><input type="checkbox" id="nt_active"> Gör den nya omgången aktiv direkt</label>
     <button type="button" class="btn" id="nt_create">Skapa kursomgång</button> <span id="nt_msg" class="hint" role="status"></span>
   </div>
-  <label class="fld"><span>Namn på omgången du visar</span><input type="text" id="f_termlabel"></label>
+  <label class="fld"><span>Namn på omgången du visar (syns för studenterna, på engelska)</span><input type="text" id="f_termlabel"></label>
+  <label class="fld"><input type="checkbox" id="f_prel"> Datumen är preliminära (visar en gul ruta på datumsidan)</label>
   <div class="tablewrap"><table class="dates"><thead><tr><th scope="col">Steg</th><th scope="col">Datum</th><th scope="col">Tid (valfri)</th><th scope="col">Rekommenderas före (valfri)</th><th scope="col">Kontroll</th></tr></thead><tbody id="datebody"></tbody></table></div>
   <div class="notebox info" style="margin-top:14px"><h3>Kontroll av ordning och arbetsdagar</h3><ul class="checks" id="datecheck"></ul></div>
   <label class="fld"><span>Helgdagar som ska ge varning (ett datum per rad, ÅÅÅÅ-MM-DD)</span><textarea id="f_holidays"></textarea><small class="hint" style="display:block">Gäller alla omgångar. När du skapar en ny omgång läggs jul, annandag jul, nyårsafton, nyårsdagen och trettondedagen för det året till automatiskt.</small></label>
@@ -106,7 +107,6 @@ fieldset{min-width:0}
   <p class="hint">Text som visas för studenterna, på engelska. Tomma fält visas som "will be published".</p>
   <h3>Handledning (supervision)</h3><div class="row" id="info_sup"></div>
   <h3>Muntlig presentation av utkastet</h3><p class="hint">Datumet hämtas från tabellen ovan (steget "Oral presentation").</p><div class="row" id="info_oral"></div>
-  <h3>EXIT-utställningen</h3><div class="row" id="info_exit"></div>
 </div>
 
 <div class="panel" id="p_videos">
@@ -141,7 +141,7 @@ fieldset{min-width:0}
   cfg.kurs = cfg.kurs || {};
   var $ = function(id){ return document.getElementById(id); };
   var WD = ["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
-  var STEP_ORDER = [["preReflection","supervision"],["supervision","draftPost"],["draftPost","oral"],["oral","finalDue"],["finalDue","commentsDue"],["commentsDue","peerReviewDoc"]];
+  var STEP_ORDER = [["preReflection","supervision"],["supervision","draftPost"],["draftPost","oral"],["oral","finalDue"],["finalDue","commentsDue"],["commentsDue","exit"]];
 
   function get(p){ return p.split(".").reduce(function(o,k){ return o && o[k] !== undefined ? o[k] : ""; }, cfg); }
   function set(p,v){ var a=p.split("."), o=cfg; for (var i=0;i<a.length-1;i++){ if (typeof o[a[i]] !== "object" || o[a[i]] === null) o[a[i]] = {}; o=o[a[i]]; } o[a[a.length-1]] = v; }
@@ -230,6 +230,7 @@ fieldset{min-width:0}
   }
   $("f_active").addEventListener("change", function(){ cfg.activeTerm = this.value; refresh(); });
   $("f_editterm").addEventListener("change", function(){ editTerm = this.value; renderDates(); refresh(); });
+  $("f_prel").addEventListener("change", function(){ cfg.terms[editTerm].preliminary = this.checked; refresh(); });
   $("f_termlabel").addEventListener("input", function(){ cfg.terms[editTerm].label = this.value; fillTermSelects(); refresh(); });
 
   function dayOf(d){ return new Date(d + "T12:00:00Z"); }
@@ -240,7 +241,7 @@ fieldset{min-width:0}
   }
   function renderDates(){
     var steps = (cfg.terms[editTerm] || {}).steps || {}, tb = $("datebody"); tb.innerHTML = "";
-    $("f_termlabel").value = (cfg.terms[editTerm] || {}).label || "";
+    $("f_termlabel").value = (cfg.terms[editTerm] || {}).label || ""; $("f_prel").checked = !!(cfg.terms[editTerm] || {}).preliminary;
     Object.keys(steps).forEach(function(k){
       var st = steps[k], when = st.when || "", d = when.slice(0,10), t = when.indexOf("T") > -1 ? when.slice(11,16) : "";
       var tr = document.createElement("tr");
@@ -336,7 +337,6 @@ fieldset{min-width:0}
   /* ---------- 4. occasions ---------- */
   [["supervision.time","Tid","10:00-12:00"],["supervision.place","Plats eller länk",""],["supervision.mode","Form","on campus / Zoom"]].forEach(function(x){ makeField($("info_sup"), x[0], x[1], {placeholder:x[2]}); });
   [["oralPresentation.time","Tid",""],["oralPresentation.mode","Form","on campus / Zoom"],["oralPresentation.minutes","Minuter per student","5"]].forEach(function(x){ makeField($("info_oral"), x[0], x[1], {placeholder:x[2]}); });
-  [["exit.date","Datum (text)",""],["exit.place","Plats",""],["exit.printingInfo","Utskrift: vem, var, hur",""]].forEach(function(x){ makeField($("info_exit"), x[0], x[1], {placeholder:x[2]}); });
 
   /* ---------- 5. videos ---------- */
   Object.keys(cfg.videos || {}).forEach(function(k){
@@ -374,7 +374,7 @@ fieldset{min-width:0}
     Object.keys(embeds).forEach(function(k){ set("lectures." + k + ".recordingUrl", embedSrc(embeds[k].el.value)); });
     cfg.flags.lectureClickToLoad = !$("f_autoload").checked;
     var act = cfg.terms[cfg.activeTerm] || {};
-    cfg.term = cfg.activeTerm; cfg.kurs.ar = cfg.activeTerm; cfg.kurs.uppdaterad = cfg.kurs.updated;
+    cfg.term = cfg.activeTerm; cfg.kurs.ar = act.label || cfg.activeTerm; cfg.kurs.uppdaterad = cfg.kurs.updated;
     if (act.steps && act.steps.oral){ cfg.oralPresentation = cfg.oralPresentation || {}; cfg.oralPresentation.date = (act.steps.oral.when || "").slice(0,10); }
     return cfg;
   }

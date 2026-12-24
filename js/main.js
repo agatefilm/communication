@@ -98,6 +98,18 @@
     }
   }
 
+  /* Time and place from config.js (supervision, oralPresentation). An empty config keeps the text "will be published" */
+  function fillInfo() {
+    var els = document.querySelectorAll("[data-info]");
+    for (var i = 0; i < els.length; i++) {
+      var o = C[els[i].getAttribute("data-info")] || {}, t = [];
+      if (o.time) t.push("Time: " + o.time); if (o.place) t.push("Place: " + o.place); if (o.mode) t.push("Form: " + o.mode); if (o.minutes) t.push("Minutes per student: " + o.minutes);
+      if (t.length) { els[i].querySelector("p").textContent = t.join(". ") + "."; els[i].removeAttribute("data-pending"); }
+    }
+    var pr = document.querySelectorAll("[data-preliminary]");
+    for (var j = 0; j < pr.length; j++) pr[j].hidden = !(TERM && TERM.preliminary);
+  }
+
   function fillDates() {
     var els = document.querySelectorAll("[data-date]");
     for (var i = 0; i < els.length; i++) {
@@ -296,7 +308,7 @@
   function nextStep() {
     var els = document.querySelectorAll("[data-nextstep]");
     if (!els.length) return;
-    var order = ["preReflection", "supervision", "draftPost", "oral", "finalDue", "commentsDue", "peerReviewDoc"];
+    var order = ["preReflection", "supervision", "draftPost", "oral", "finalDue", "commentsDue", "exit"];
     var now = new Date();
     var found = null;
     for (var i = 0; i < order.length; i++) {
@@ -314,7 +326,7 @@
   function init() {
     fillKursText();
     fillCanvasLinks();
-    fillDates(); icsButtons();
+    fillDates(); fillInfo(); icsButtons();
     fillVideoMeta();
     initYoutube();
     fillLecture();

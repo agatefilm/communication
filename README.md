@@ -23,6 +23,7 @@ A student who follows one track meets 29 of the pages.
 config.js             all editable data: course info, Canvas URLs, dates per term, YouTube films, the four course films
 css/, js/main.js      styles; dates, Canvas links, players that load after a click
 js/tools.js           three tools: jargon swapper, squint simulator, script timer (in memory only)
+data/search*.js       search index in two files, built by build-nav.js
 data/exercises.js     texts, answers and feedback of the four exercises; js/exercises.js is the code
 files/                workbook (docx), A1 starter (pptx), example posters (pdf), example openings (mp4)
 img/film/             the slides of the four films, shown with the text under "Read the film"
@@ -54,7 +55,10 @@ settings/             coordinator page: films, Canvas links, dates, new course r
 1. `settings/index.html`, section 3: create a new course round. The dates move 52 weeks. Check them against Canvas and KronoX.
 2. Section 2: paste the new Canvas links. An empty link goes to the course room.
 3. Choose the new round as active, download `config.js`, replace the file and push.
-4. Fill in or remove the boxes "will be published here" (`data-pending`): supervision, oral presentation, EXIT and printing. `node scripts/check-site.js` lists them.
+4. Section 4: time and place for the supervision session and the oral presentation. Empty fields are shown as "will be published here".
+5. When the dates are decided, untick "Datumen är preliminära" (`preliminary` in `config.js`).
+
+The Canvas links go through Modules (`modules/items/...`). If you remove an item from Modules, its link stops working.
 
 ## Publishing
 

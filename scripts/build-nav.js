@@ -238,7 +238,7 @@ walk(root).forEach(f => {
 { const sp = "settings/index.html"; if (exists(sp)) { const o = read(sp), s = bust(o); if (s !== o) { fs.writeFileSync(path.join(root, sp), s); changed++; } } }
 console.log(`navigation rebuilt on ${changed} pages`);
 
-/* ---------- search index: data/search.js (used by search/index.html) ---------- */
+/* ---------- search index: data/search.js and data/search-2.js (used by search/index.html). Two files, because some upload tools cut files at 64 kB ---------- */
 {
   const clean = s => s.replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<nav[\s\S]*?<\/nav>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
   const idx = walk(root).map(rel).filter(p => p !== "search/index.html" && !/http-equiv="refresh"/.test(read(p))).map(p => {
@@ -247,5 +247,7 @@ console.log(`navigation rebuilt on ${changed} pages`);
     const body = clean(main.replace(/<div class="hero">[\s\S]*?<h1/, "<h1"));
     return { t: h1(p), u: p, m: p === "index.html" ? "" : loc ? (loc.mod.step ? `Step ${loc.mod.step} · ` : "") + loc.mod.title : "", h: heads, x: body };
   });
-  fs.writeFileSync(path.join(root, "data/search.js"), "/* Built by scripts/build-nav.js. Do not edit. */\nwindow.SEARCH_INDEX = " + JSON.stringify(idx) + ";\n");
+  const half = JSON.stringify(idx).length / 2, parts = [[], []]; let n = 0;
+  idx.forEach(p => { parts[n < half ? 0 : 1].push(p); n += JSON.stringify(p).length; });
+  parts.forEach((p, i) => { const f = i ? "data/search-2.js" : "data/search.js", o = "/* Built by scripts/build-nav.js. Do not edit. */\nwindow.SEARCH_INDEX = (window.SEARCH_INDEX || []).concat(" + JSON.stringify(p) + ");\n"; if (o.length > 62000) console.log("NOTE: " + f + " is larger than 62 kB"); fs.writeFileSync(path.join(root, f), o); });
 }
